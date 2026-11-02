@@ -462,7 +462,7 @@ static void mhi_comm_task(void *arg)
         } else if(active_mode && frames_received > 1) {
           // Add missed frames to frame_errors
           frame_errors += frames_received - 1;
-          ESP_LOGE(TAG, "Missed %u frames", frames_received - 1);
+          ESP_LOGE(TAG, "Missed %lu frames", frames_received - 1);
         }
 
         // We're ready, wait on the SPI transaction to happen
