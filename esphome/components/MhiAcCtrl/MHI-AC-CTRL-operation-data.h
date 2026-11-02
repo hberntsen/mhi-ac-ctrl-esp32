@@ -14,7 +14,6 @@
 #define DEFINE_OPERATION_DATA_CLASS(ClassName, MISO_DB6, MISO_DB9, Tinternal, Texternal, MatchExpr, UpdateExpr, GetExpr) \
   class ClassName final : public OperationDataHelper<MISO_DB6, MISO_DB9, Tinternal, Texternal> { \
   public: \
-    ClassName() : OperationDataHelper() {} \
     const char* name() const override { return #ClassName; } \
     bool matches(const std::span<uint8_t, DB13> mosi_frame) override { return MatchExpr; } \
     void update(const std::span<uint8_t, DB13> mosi_frame) override { this->set_internal(UpdateExpr); } \
