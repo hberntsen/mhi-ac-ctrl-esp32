@@ -245,9 +245,19 @@ switch:
 network:
 
 # Uncomment to connect to the wifi
+# see: https://esphome.io/components/wifi.html
 #wifi:
 #  ssid: !secret wifi_ssid
 #  password: !secret wifi_password
+#
+# Optional: prevents the ESP from constantly restarting if the WiFi briefly drops
+#  reboot_timeout: 0s
+
+# Uncomment in order to be able to flash the device over the air
+# see: https://esphome.io/components/ota.html
+#ota:
+#  - platform: esphome
+#    password: !secret airco_ota_password
 
 api:
   on_client_connected:
