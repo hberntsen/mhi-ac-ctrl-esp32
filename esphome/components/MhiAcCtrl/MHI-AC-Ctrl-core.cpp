@@ -252,13 +252,14 @@ uint32_t frame_errors_get() {
 
 bool SpiState::vanes_updown_changed() const {
   return (this->mosi_frame_snapshot_[DB0] & 0xC0) != (this->mosi_frame_snapshot_prev_[DB0] & 0xC0) ||
-    (this->mosi_frame_snapshot_[DB1] & 0x30) != (this->mosi_frame_snapshot_prev_[DB1] & 0x30);
+    (this->mosi_frame_snapshot_[DB1] & 0xB0) != (this->mosi_frame_snapshot_prev_[DB1] & 0xB0);
 }
 
 ACVanesUD SpiState::vanes_updown_get() const {
   // Swing or up/down position was set using remote
-  // meaning we can't know the position
-  if((this->mosi_frame_snapshot_[DB0] & 0x80) == 0 || (this->mosi_frame_snapshot_[DB1] & 0x80) == 0) {
+  // meaning we can't know the position. Setting swing only sets the
+  // DB0 bit, so both set-bits must be clear.
+  if((this->mosi_frame_snapshot_[DB0] & 0x80) == 0 && (this->mosi_frame_snapshot_[DB1] & 0x80) == 0) {
     return ACVanesUD::SeeIRRemote;
   }
 
