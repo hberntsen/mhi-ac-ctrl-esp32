@@ -294,5 +294,7 @@ script:
 
 
 status_led:
-  #white led, off when all good
-  pin: GPIO27 # GPIO14 for UAC
+  #yellow led, off when all good
+  pin:
+    number: GPIO27 # GPIO14 for UAC
+    inverted: true
