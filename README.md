@@ -18,8 +18,8 @@ This repository contains a custom component for ESPHome. It is inspired by [@abs
   Requires an(other) additional PCB for the AC interface.
   See the [kicad folder](kicad) folder for the PCB design (manufactured via [Aisler](https://aisler.net)).
 * 2025 models of these indoor AC units:
-  * SRK50ZS-W
-  * SRK35ZS-W
+  * SRK50ZS-W (pending)
+  * SRK35ZS-W (pending)
   * SRK25ZS-W
 
 ### Community supported:
