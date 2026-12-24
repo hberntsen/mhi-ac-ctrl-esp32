@@ -225,7 +225,7 @@ CONFIG_SCHEMA = cv.All(
             cv.Optional(CONF_COMPRESSOR_PROTECTION_STATE_NUMBER): sensor.sensor_schema(
                 accuracy_decimals=0,
                 entity_category=ENTITY_CATEGORY_DIAGNOSTIC,
-                icon="mdi:shield-alert-outline"
+                icon="mdi:shield-alert-outline",
                 unit_of_measurement=UNIT_EMPTY
             ),
             cv.Optional(CONF_OUTDOOR_FAN_SPEED): sensor.sensor_schema(
