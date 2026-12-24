@@ -268,9 +268,9 @@ public:
         opdatas->outdoor_air_temperature_.enabled = this->outdoor_air_temperature_sensor_;
         opdatas->outdoor_heat_exchanger_temperature_1_.enabled = this->outdoor_heat_exchanger_temperature_1_sensor_;
         opdatas->compressor_frequency_.enabled = this->compressor_frequency_sensor_;
-        opdatas->discharge_pipe_temperature_.enabled = this->discharge_pipe_temperature_sensor_;
+        opdatas->outdoor_discharge_pipe_temperature_.enabled = this->outdoor_discharge_pipe_temperature_sensor_;
         opdatas->current_.enabled = this->current_sensor_ || this->integrated_total_energy_sensor_ || this->power_sensor_;
-        opdatas->compressor_discharge_pipe_super_heat_temperature_.enabled = this->compressor_discharge_pipe_super_heat_temperature_sensor_;
+        opdatas->outdoor_discharge_pipe_super_heat_temperature_.enabled = this->outdoor_discharge_pipe_super_heat_temperature_sensor_;
         opdatas->compressor_protection_state_number_.enabled = this->compressor_protection_state_number_sensor_;
         opdatas->outdoor_fan_speed_.enabled = this->outdoor_fan_speed_sensor_;
         opdatas->compressor_total_run_hours_.enabled = this->compressor_total_run_hours_sensor_;
