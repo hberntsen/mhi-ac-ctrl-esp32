@@ -143,7 +143,7 @@ namespace operation_data {
     (mosi_frame[DB10] << 8 | mosi_frame[DB11]) & 0x0fff,
     (this->last_value >> 8) * 25.6f + 0.1f * (this->last_value & 0xff))
 
-  DEFINE_OPERATION_DATA_CLASS(DischargePipeTemperature, 0x40, 0x85, uint8_t, float,
+  DEFINE_OPERATION_DATA_CLASS(OutdoorDischargePipeTemperature, 0x40, 0x85, uint8_t, float,
     mosi_frame[DB9] == 0x85 && (mosi_frame[DB6] & 0x80) == 0 && (mosi_frame[DB10] & 0x30) == 0x10,
     mosi_frame[DB11],
     this->last_value < 0x12 ? 30 : this->last_value / 2.f + 32.f) // We cannot express <=30 in a float, so clamp to 30
@@ -153,7 +153,7 @@ namespace operation_data {
     mosi_frame[DB11],
     ((int)this->last_value * 14) / 51.0f)
 
-  DEFINE_OPERATION_DATA_CLASS(CompressorDischargePipeSuperHeatTemperature, 0x40, 0xb1, uint8_t, uint8_t,
+  DEFINE_OPERATION_DATA_CLASS(OutdoorDischargePipeSuperHeatTemperature, 0x40, 0xb1, uint8_t, uint8_t,
     mosi_frame[DB9] == 0xb1 && (mosi_frame[DB6] & 0x80) == 0 && (mosi_frame[DB10] & 0x30) == 0x10,
     mosi_frame[DB11],
     this->last_value) // Formula not known
@@ -224,8 +224,8 @@ namespace operation_data {
         &this->compressor_frequency_, //instant
         &this->current_, // Listed more so we can request it more often for higher update freqency
         &this->defrosting_, /// 17 times no match on single, 15 on split
-        &this->discharge_pipe_temperature_, // instant
-        &this->compressor_discharge_pipe_super_heat_temperature_, // 18 times no match
+        &this->outdoor_discharge_pipe_temperature_, // instant
+        &this->outdoor_discharge_pipe_super_heat_temperature_, // 18 times no match
         &this->outdoor_expansion_valve_pulse_rate_, // 39 times no match
         &this->energy_used_, // instant
         &this->silent_operation_
@@ -249,8 +249,8 @@ namespace operation_data {
         &this->outdoor_heat_exchanger_temperature_1_,
         &this->compressor_frequency_,
         &this->defrosting_,
-        &this->discharge_pipe_temperature_,
-        &this->compressor_discharge_pipe_super_heat_temperature_,
+        &this->outdoor_discharge_pipe_temperature_,
+        &this->outdoor_discharge_pipe_super_heat_temperature_,
         &this->outdoor_expansion_valve_pulse_rate_,
         &this->energy_used_,
         &this->silent_operation_
@@ -339,9 +339,9 @@ namespace operation_data {
     OutdoorAirTemperature outdoor_air_temperature_;
     OutdoorHeatExchangerTemperature1 outdoor_heat_exchanger_temperature_1_;
     CompressorFrequency compressor_frequency_;
-    DischargePipeTemperature discharge_pipe_temperature_;
+    OutdoorDischargePipeTemperature outdoor_discharge_pipe_temperature_;
     Current current_;
-    CompressorDischargePipeSuperHeatTemperature compressor_discharge_pipe_super_heat_temperature_;
+    OutdoorDischargePipeSuperHeatTemperature outdoor_discharge_pipe_super_heat_temperature_;
     CompressorProtectionStateNumber compressor_protection_state_number_;
     OutdoorFanSpeed outdoor_fan_speed_;
     Defrosting defrosting_;
