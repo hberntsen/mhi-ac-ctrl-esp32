@@ -189,7 +189,7 @@ CONFIG_SCHEMA = cv.All(
                 entity_category=ENTITY_CATEGORY_DIAGNOSTIC,
                 icon=ICON_THERMOMETER,
                 state_class=STATE_CLASS_MEASUREMENT,
-                unit_of_measurement=UNIT_EMPTY,
+                unit_of_measurement=UNIT_CELSIUS,
             ),
             cv.Optional(CONF_COMPRESSOR_FREQUENCY): sensor.sensor_schema(
                 accuracy_decimals=1,
@@ -220,12 +220,13 @@ CONFIG_SCHEMA = cv.All(
                 entity_category=ENTITY_CATEGORY_DIAGNOSTIC,
                 icon=ICON_THERMOMETER,
                 state_class=STATE_CLASS_MEASUREMENT,
-                unit_of_measurement=UNIT_EMPTY,
+                unit_of_measurement=UNIT_CELSIUS,
             ),
             cv.Optional(CONF_COMPRESSOR_PROTECTION_STATE_NUMBER): sensor.sensor_schema(
                 accuracy_decimals=0,
                 entity_category=ENTITY_CATEGORY_DIAGNOSTIC,
                 icon="mdi:shield-alert-outline"
+                unit_of_measurement=UNIT_EMPTY
             ),
             cv.Optional(CONF_OUTDOOR_FAN_SPEED): sensor.sensor_schema(
                 entity_category=ENTITY_CATEGORY_DIAGNOSTIC,
