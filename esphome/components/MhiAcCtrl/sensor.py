@@ -45,9 +45,9 @@ CONF_INDOOR_TOTAL_RUN_HOURS = "indoor_total_run_hours"
 CONF_OUTDOOR_AIR_TEMPERATURE = "outdoor_air_temperature"
 CONF_OUTDOOR_HEAT_EXCHANGER_TEMPERATURE_1 = "outdoor_heat_exchanger_temperature_1"
 CONF_COMPRESSOR_FREQUENCY = "compressor_frequency"
-CONF_DISCHARGE_PIPE_TEMPERATURE = "discharge_pipe_temperature"
+CONF_OUTDOOR_DISCHARGE_PIPE_TEMPERATURE = "outdoor_discharge_pipe_temperature"
 CONF_CURRENT = "current"
-CONF_COMPRESSOR_DISCHARGE_PIPE_SUPER_HEAT_TEMPERATURE = "compressor_discharge_pipe_super_heat_temperature"
+CONF_OUTDOOR_DISCHARGE_PIPE_SUPER_HEAT_TEMPERATURE = "outdoor_discharge_pipe_super_heat_temperature"
 CONF_COMPRESSOR_PROTECTION_STATE_NUMBER = "compressor_protection_state_number"
 CONF_OUTDOOR_FAN_SPEED = "outdoor_fan_speed"
 CONF_COMPRESSOR_TOTAL_RUN_HOURS = "compressor_total_run_hours"
@@ -71,9 +71,9 @@ TYPES = [
     CONF_OUTDOOR_AIR_TEMPERATURE,
     CONF_OUTDOOR_HEAT_EXCHANGER_TEMPERATURE_1,
     CONF_COMPRESSOR_FREQUENCY,
-    CONF_DISCHARGE_PIPE_TEMPERATURE,
+    CONF_OUTDOOR_DISCHARGE_PIPE_TEMPERATURE,
     CONF_CURRENT,
-    CONF_COMPRESSOR_DISCHARGE_PIPE_SUPER_HEAT_TEMPERATURE,
+    CONF_OUTDOOR_DISCHARGE_PIPE_SUPER_HEAT_TEMPERATURE,
     CONF_COMPRESSOR_PROTECTION_STATE_NUMBER,
     CONF_OUTDOOR_FAN_SPEED,
     CONF_COMPRESSOR_TOTAL_RUN_HOURS,
@@ -189,7 +189,7 @@ CONFIG_SCHEMA = cv.All(
                 entity_category=ENTITY_CATEGORY_DIAGNOSTIC,
                 icon=ICON_THERMOMETER,
                 state_class=STATE_CLASS_MEASUREMENT,
-                unit_of_measurement=UNIT_EMPTY,
+                unit_of_measurement=UNIT_CELSIUS,
             ),
             cv.Optional(CONF_COMPRESSOR_FREQUENCY): sensor.sensor_schema(
                 accuracy_decimals=1,
@@ -199,7 +199,7 @@ CONFIG_SCHEMA = cv.All(
                 state_class=STATE_CLASS_MEASUREMENT,
                 unit_of_measurement=UNIT_HERTZ
             ),
-            cv.Optional(CONF_DISCHARGE_PIPE_TEMPERATURE): sensor.sensor_schema(
+            cv.Optional(CONF_OUTDOOR_DISCHARGE_PIPE_TEMPERATURE): sensor.sensor_schema(
                 accuracy_decimals=1,
                 device_class=DEVICE_CLASS_TEMPERATURE,
                 entity_category=ENTITY_CATEGORY_DIAGNOSTIC,
@@ -214,17 +214,20 @@ CONFIG_SCHEMA = cv.All(
                 state_class=STATE_CLASS_MEASUREMENT,
                 unit_of_measurement=UNIT_AMPERE,
             ),
-            cv.Optional(CONF_COMPRESSOR_DISCHARGE_PIPE_SUPER_HEAT_TEMPERATURE): sensor.sensor_schema(
+            cv.Optional(CONF_OUTDOOR_DISCHARGE_PIPE_SUPER_HEAT_TEMPERATURE): sensor.sensor_schema(
                 accuracy_decimals=1,
                 device_class=DEVICE_CLASS_EMPTY,
                 entity_category=ENTITY_CATEGORY_DIAGNOSTIC,
                 icon=ICON_THERMOMETER,
                 state_class=STATE_CLASS_MEASUREMENT,
-                unit_of_measurement=UNIT_EMPTY,
+                unit_of_measurement=UNIT_CELSIUS,
             ),
             cv.Optional(CONF_COMPRESSOR_PROTECTION_STATE_NUMBER): sensor.sensor_schema(
+                accuracy_decimals=0,
                 entity_category=ENTITY_CATEGORY_DIAGNOSTIC,
-                icon="mdi:shield-alert-outline"
+                icon="mdi:shield-alert-outline",
+                state_class=STATE_CLASS_MEASUREMENT,
+                unit_of_measurement=UNIT_EMPTY
             ),
             cv.Optional(CONF_OUTDOOR_FAN_SPEED): sensor.sensor_schema(
                 entity_category=ENTITY_CATEGORY_DIAGNOSTIC,

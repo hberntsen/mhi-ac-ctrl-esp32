@@ -13,6 +13,15 @@ This repository contains a custom component for ESPHome. It is inspired by [@abs
   * SRK50ZS-W
   * SRK25ZS-W
 
+### Officialy supported (tested by @Worfje):
+* [Seeed Studio XIAO ESP32-C5](https://wiki.seeedstudio.com/xiao_esp32c5_getting_started/) which enables dual band Wi-Fi (adding 5 GHz to 2.4 GHz).
+  Requires an(other) additional PCB for the AC interface.
+  See the [kicad folder](kicad) folder for the PCB design (manufactured via [Aisler](https://aisler.net)).
+* 2025 models of these indoor AC units:
+  * SRK50ZS-W (pending)
+  * SRK35ZS-W (pending)
+  * SRK25ZS-W
+
 ### Community supported:
 * [ESP32-C6](https://github.com/hberntsen/mhi-ac-ctrl-esp32-c3/pull/25)
 * Other ESP32-C3 boards (e.g. [ESP32-C3 super mini](https://github.com/xangin/mhi-ac-ctrl-esp32-c3/blob/master/Hardware.md)).
