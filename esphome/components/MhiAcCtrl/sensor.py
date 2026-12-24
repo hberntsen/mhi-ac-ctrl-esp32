@@ -226,6 +226,7 @@ CONFIG_SCHEMA = cv.All(
                 accuracy_decimals=0,
                 entity_category=ENTITY_CATEGORY_DIAGNOSTIC,
                 icon="mdi:shield-alert-outline",
+                state_class=STATE_CLASS_MEASUREMENT,
                 unit_of_measurement=UNIT_EMPTY
             ),
             cv.Optional(CONF_OUTDOOR_FAN_SPEED): sensor.sensor_schema(
