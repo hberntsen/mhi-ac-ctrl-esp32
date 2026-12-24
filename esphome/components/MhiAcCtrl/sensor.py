@@ -199,7 +199,7 @@ CONFIG_SCHEMA = cv.All(
                 state_class=STATE_CLASS_MEASUREMENT,
                 unit_of_measurement=UNIT_HERTZ
             ),
-            cv.Optional(CONF_DISCHARGE_PIPE_TEMPERATURE): sensor.sensor_schema(
+            cv.Optional(CONF_OUTDOOR_DISCHARGE_PIPE_TEMPERATURE): sensor.sensor_schema(
                 accuracy_decimals=1,
                 device_class=DEVICE_CLASS_TEMPERATURE,
                 entity_category=ENTITY_CATEGORY_DIAGNOSTIC,
@@ -214,7 +214,7 @@ CONFIG_SCHEMA = cv.All(
                 state_class=STATE_CLASS_MEASUREMENT,
                 unit_of_measurement=UNIT_AMPERE,
             ),
-            cv.Optional(CONF_COMPRESSOR_DISCHARGE_PIPE_SUPER_HEAT_TEMPERATURE): sensor.sensor_schema(
+            cv.Optional(CONF_OUTDOOR_DISCHARGE_PIPE_SUPER_HEAT_TEMPERATURE): sensor.sensor_schema(
                 accuracy_decimals=1,
                 device_class=DEVICE_CLASS_EMPTY,
                 entity_category=ENTITY_CATEGORY_DIAGNOSTIC,
