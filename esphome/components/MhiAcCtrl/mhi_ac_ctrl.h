@@ -491,9 +491,9 @@ protected:
       update_sensor(this->outdoor_air_temperature_sensor_, &opdatas->outdoor_air_temperature_);
       update_sensor(this->outdoor_heat_exchanger_temperature_1_sensor_, &opdatas->outdoor_heat_exchanger_temperature_1_);
       update_sensor(this->compressor_frequency_sensor_, &opdatas->compressor_frequency_);
-      update_sensor(this->discharge_pipe_temperature_sensor_, &opdatas->discharge_pipe_temperature_);
+      update_sensor(this->outdoor_discharge_pipe_temperature_sensor_, &opdatas->outdoor_discharge_pipe_temperature_);
       update_sensor(this->current_sensor_, &opdatas->current_);
-      update_sensor(this->compressor_discharge_pipe_super_heat_temperature_sensor_, &opdatas->compressor_discharge_pipe_super_heat_temperature_);
+      update_sensor(this->outdoor_discharge_pipe_super_heat_temperature_sensor_, &opdatas->outdoor_discharge_pipe_super_heat_temperature_);
       update_sensor(this->compressor_protection_state_number_sensor_, &opdatas->compressor_protection_state_number_);
       update_sensor(this->outdoor_fan_speed_sensor_, &opdatas->outdoor_fan_speed_);
       update_sensor(this->compressor_total_run_hours_sensor_, &opdatas->compressor_total_run_hours_);
@@ -614,9 +614,9 @@ protected:
     SUB_SENSOR(outdoor_air_temperature)
     SUB_SENSOR(outdoor_heat_exchanger_temperature_1)
     SUB_SENSOR(compressor_frequency)
-    SUB_SENSOR(discharge_pipe_temperature)
+    SUB_SENSOR(outdoor_discharge_pipe_temperature)
     SUB_SENSOR(current)
-    SUB_SENSOR(compressor_discharge_pipe_super_heat_temperature)
+    SUB_SENSOR(outdoor_discharge_pipe_super_heat_temperature)
     SUB_SENSOR(compressor_protection_state_number)
     SUB_SENSOR(outdoor_fan_speed)
     SUB_SENSOR(compressor_total_run_hours)
