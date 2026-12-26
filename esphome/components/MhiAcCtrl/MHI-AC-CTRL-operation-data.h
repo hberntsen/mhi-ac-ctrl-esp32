@@ -335,8 +335,8 @@ namespace operation_data {
         //if(mosi_frame[DB9] == 0x45 && (mosi_frame[DB6] & 0x80) != 0 && mosi_frame[DB10] == 0x11) {
         //  ESP_LOGW("MHI-AC-CTRL-Operation-Data", "Last error number: %u", mosi_frame[DB11]);
         //} else
-        if (mosi_frame[DB9] == 0x45 && (mosi_frame[DB6] & 0x80) != 0 && mosi_frame[DB10] == 0x12) {
-          // ignore this data (triggered by requesting 'last_error_number'
+        if (mosi_frame[DB6] & 0x80) != 0) { 
+          // ignore this data (triggered by requesting 'last_error_number')
           // since currently not easily compatible with this implementation architecture
         } else if (mosi_frame[DB9] != 0xff) {
           ESP_LOGW("MHI-AC-CTRL-Operation-Data", "Error: Unknown opdata: DB6 %02x DB9 %02x DB10 %02x DB11 %02x", mosi_frame[DB6], mosi_frame[DB9], mosi_frame[DB10], mosi_frame[DB11]);
