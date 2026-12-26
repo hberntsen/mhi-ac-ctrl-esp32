@@ -277,6 +277,7 @@ public:
         opdatas->outdoor_expansion_valve_pulse_rate_.enabled = this->outdoor_expansion_valve_pulse_rate_sensor_;
         opdatas->energy_used_.enabled = this->energy_used_sensor_;
         opdatas->last_error_number_.enabled = this->last_error_number_sensor_;
+        opdatas->last_error_freeze_frame_length_.enabled = this->last_error_freeze_frame_length_sensor_;
 #ifdef USE_BINARY_SENSOR
         opdatas->defrosting_.enabled = this->defrosting_binary_sensor_;
 #endif
@@ -501,6 +502,7 @@ protected:
       update_sensor(this->outdoor_expansion_valve_pulse_rate_sensor_, &opdatas->outdoor_expansion_valve_pulse_rate_);
       update_sensor(this->energy_used_sensor_, &opdatas->energy_used_);
       update_sensor(this->last_error_number_sensor_, &opdatas->last_error_number_);
+      update_sensor(this->last_error_freeze_frame_length_sensor_, &opdatas->last_error_freeze_frame_length_);
 #ifdef USE_BINARY_SENSOR
       update_binary(this->defrosting_binary_sensor_, &opdatas->defrosting_);
 #endif
