@@ -286,31 +286,40 @@ namespace operation_data {
     void on_miso(std::span<uint8_t, DB10> miso_frame) {
       auto all = this->get_all();
 
-      this->request_cycles++;
-      if(this->request_cycles >= OPERATION_DATA_REQUEST_TIMEOUT_CYCLES) {
-        this->request_next = true;
-        this->timeouts++;
-        ESP_LOGI("MHI-AC-CTRL-Operation-Data", "Timeout when requesting Operation Data %s", all[this->cycle_index]->name());
+      if (!this->request_next) {
+        this->request_cycles++;
+        if(this->request_cycles >= OPERATION_DATA_REQUEST_TIMEOUT_CYCLES) {
+          this->request_next = true;
+          this->timeouts++;
+          ESP_LOGI("MHI-AC-CTRL-Operation-Data", "Timeout when requesting Operation Data %s", all[this->cycle_index]->name());
+        }
       }
 
+      if(miso_frame[DB6] != 0x00 || miso_frame[DB9] != 0x00) {
+        ESP_LOGD("MHI-AC-CTRL-Operation-Data", "DB6 or 9 is already set, skipping operation data request");
+        return;
+      } 
+
       if(this->request_next) {
-        if(miso_frame[DB6] != 0x00 || miso_frame[DB9] != 0x00) {
-          ESP_LOGD("MHI-AC-CTRL-Operation-Data", "DB6 or 9 is already set, skipping operation data request");
-        } else {
-          // Jump to the next enabled index after the current one
-          for(unsigned i = 0; i < all.size(); i++) {
-            auto all_index = (i + this->cycle_index + 1) % all.size();
-            auto x = all[all_index];
-            if(x->enabled) {
-              x->request(miso_frame);
-              this->cycle_index = all_index;
-              this->request_cycles = 0;
-              ESP_LOGD("MHI-AC-CTRL-Operation-Data", "Requested %s", x->name());
-              break;
-            }
+        this->current_requested_ = nullptr;
+        // Jump to the next enabled index after the current one
+        for(unsigned i = 0; i < all.size(); i++) {
+          auto all_index = (i + this->cycle_index + 1) % all.size();
+          auto x = all[all_index];
+          if(x->enabled) {
+            this->current_requested_ = x;
+            this->cycle_index = all_index;
+            this->request_cycles = 0;
+            this->request_next = false;
+            ESP_LOGD("MHI-AC-CTRL-Operation-Data", "Requested %s", x->name());
+            break;
           }
-          this->request_next = false;
         }
+      }
+
+      // Keep asserting the active request on every free MISO frame until answered or timed out
+      if (this->current_requested_ != nullptr && !this->request_next) {
+        this->current_requested_->request(miso_frame);
       }
     }
 
@@ -325,8 +334,11 @@ namespace operation_data {
           ESP_LOGD("MHI-AC-CTRL-Operation-Data", "Got: %s", x->name());
           x->update(mosi_frame);
           match_found = true;
-          // Assumes we received the thing we requested an only one thing per request
-          this->request_next = true;
+          
+          // Only advance to the next sensor when the one we actually requested replies
+          if (x == this->current_requested_) {
+            this->request_next = true;
+          }
           break;
         }
       }
@@ -376,6 +388,8 @@ namespace operation_data {
   protected:
     /// The index of the current operation data we requested
     unsigned cycle_index = 0;
+    /// Pointer to the currently active operation data request
+    OperationData* current_requested_ = nullptr;
     /// Whether to go to the next operation data in the next on_miso
     bool request_next = true;
     /// How many on_miso cycles we are busy with a request
