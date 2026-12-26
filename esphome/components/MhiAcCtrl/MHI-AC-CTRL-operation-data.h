@@ -331,7 +331,7 @@ namespace operation_data {
         } else if(mosi_frame[DB9] == 0x45 && (mosi_frame[DB6] & 0x80) != 0 && mosi_frame[DB10] == 0x12) {
           ESP_LOGW("MHI-AC-CTRL-Operation-Data", "Count of following error operation data: %u", mosi_frame[DB11] + 4);
         } else if (mosi_frame[DB9] != 0xff) {
-          ESP_LOGW("MHI-AC-CTRL-Operation-Data", "Error: Unknown opdata: %02x %02x %02x", mosi_frame[DB9], mosi_frame[DB6], mosi_frame[DB10]);
+          ESP_LOGW("MHI-AC-CTRL-Operation-Data", "Error: Unknown opdata: DB6 %02x DB9 %02x DB10 %02x DB11 %02x", mosi_frame[DB6], mosi_frame[DB9], mosi_frame[DB10], mosi_frame[DB11]);
         } else {
           ESP_LOGD("MHI-AC-CTRL-Operation-Data", "Got: nothing");
         }
