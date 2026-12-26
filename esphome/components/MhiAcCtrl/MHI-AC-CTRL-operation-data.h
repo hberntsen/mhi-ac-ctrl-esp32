@@ -247,7 +247,7 @@ namespace operation_data {
       };
     }
 
-    std::array<OperationData*, 21> get_all_unique() {
+    std::array<OperationData*, 22> get_all_unique() {
       return {
         &this->current_,
         &this->set_temperature_,
