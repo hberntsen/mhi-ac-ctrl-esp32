@@ -154,7 +154,7 @@ namespace operation_data {
     ((int)this->last_value * 14) / 51.0f)
 
   DEFINE_OPERATION_DATA_CLASS(OutdoorDischargePipeSuperHeatTemperature, 0x40, 0xb1, uint8_t, uint8_t,
-    mosi_frame[DB9] == 0xb1 && (mosi_frame[DB6] & 0x80) == 0 && (mosi_frame[DB10] & 0x30) == 0x10,
+    mosi_frame[DB9] == 0xb1,
     mosi_frame[DB11],
     this->last_value) // Formula not known
 
