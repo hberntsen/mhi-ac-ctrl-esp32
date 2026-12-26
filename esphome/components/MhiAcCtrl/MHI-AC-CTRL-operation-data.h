@@ -269,7 +269,8 @@ namespace operation_data {
         &this->outdoor_expansion_valve_pulse_rate_,
         &this->energy_used_,
         &this->silent_operation_,
-        &this->last_error_number_
+        &this->last_error_number_,
+        &this->last_error_freeze_frame_length_,
       };
     }
 
@@ -336,8 +337,8 @@ namespace operation_data {
         //} else
         if (mosi_frame[DB9] == 0x45 && (mosi_frame[DB6] & 0x80) != 0 && mosi_frame[DB10] == 0x12) {
           ESP_LOGW("MHI-AC-CTRL-Operation-Data", "Count of following error operation data: %u", mosi_frame[DB11] + 4);
-          ESP_LOGD("MHI-AC-CTRL-Operation-Data", "Got: %s",  &this->last_error_freeze_frame_length_->name());
-          &this->last_error_freeze_frame_length_->update(mosi_frame);
+          //ESP_LOGD("MHI-AC-CTRL-Operation-Data", "Got: %s",  &this->last_error_freeze_frame_length_->name());
+          //&this->last_error_freeze_frame_length_->update(mosi_frame);
         } else if (mosi_frame[DB9] != 0xff) {
           ESP_LOGW("MHI-AC-CTRL-Operation-Data", "Error: Unknown opdata: DB6 %02x DB9 %02x DB10 %02x DB11 %02x", mosi_frame[DB6], mosi_frame[DB9], mosi_frame[DB10], mosi_frame[DB11]);
         } else {
