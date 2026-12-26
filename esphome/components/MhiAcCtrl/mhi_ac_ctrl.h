@@ -627,6 +627,7 @@ protected:
     SUB_SENSOR(outdoor_expansion_valve_pulse_rate)
     SUB_SENSOR(energy_used)
     SUB_SENSOR(last_error_number)
+    SUB_SENSOR(last_error_freeze_frame_length)
 #ifdef USE_BINARY_SENSOR
     SUB_BINARY_SENSOR(defrosting)
 #endif
