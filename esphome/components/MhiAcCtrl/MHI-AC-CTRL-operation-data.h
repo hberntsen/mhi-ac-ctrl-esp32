@@ -203,6 +203,11 @@ namespace operation_data {
     mosi_frame[DB11],
     this->last_value)
 
+  DEFINE_OPERATION_DATA_CLASS(LastErrorFreezeFrameLength, 0xc0, 0x45, uint8_t, uint8_t,
+    mosi_frame[DB9] == 0x45 && (mosi_frame[DB6] & 0x80) != 0 && mosi_frame[DB10] == 0x12,
+    mosi_frame[DB11] + 4,
+    this->last_value)
+
   class State {
   public:
     State() {
@@ -326,10 +331,13 @@ namespace operation_data {
       }
 
       if(!match_found) {
-        if(mosi_frame[DB9] == 0x45 && (mosi_frame[DB6] & 0x80) != 0 && mosi_frame[DB10] == 0x11) {
-          ESP_LOGW("MHI-AC-CTRL-Operation-Data", "Last error number: %u", mosi_frame[DB11]);
-        } else if(mosi_frame[DB9] == 0x45 && (mosi_frame[DB6] & 0x80) != 0 && mosi_frame[DB10] == 0x12) {
+        //if(mosi_frame[DB9] == 0x45 && (mosi_frame[DB6] & 0x80) != 0 && mosi_frame[DB10] == 0x11) {
+        //  ESP_LOGW("MHI-AC-CTRL-Operation-Data", "Last error number: %u", mosi_frame[DB11]);
+        //} else
+        if (mosi_frame[DB9] == 0x45 && (mosi_frame[DB6] & 0x80) != 0 && mosi_frame[DB10] == 0x12) {
           ESP_LOGW("MHI-AC-CTRL-Operation-Data", "Count of following error operation data: %u", mosi_frame[DB11] + 4);
+          ESP_LOGD("MHI-AC-CTRL-Operation-Data", "Got: %s",  &this->last_error_freeze_frame_length_->name());
+          &this->last_error_freeze_frame_length_->update(mosi_frame);
         } else if (mosi_frame[DB9] != 0xff) {
           ESP_LOGW("MHI-AC-CTRL-Operation-Data", "Error: Unknown opdata: DB6 %02x DB9 %02x DB10 %02x DB11 %02x", mosi_frame[DB6], mosi_frame[DB9], mosi_frame[DB10], mosi_frame[DB11]);
         } else {
@@ -361,6 +369,7 @@ namespace operation_data {
     EnergyUsed energy_used_;
     SilentOperation silent_operation_;
     LastErrorCode last_error_number_;
+    LastErrorFreezeFrameLength last_error_freeze_frame_length_;
 
     uint32_t timeouts = 0;
 
