@@ -9,7 +9,7 @@
 
 #include "MHI-AC-Ctrl-internal.h"
 
-#define OPERATION_DATA_REQUEST_TIMEOUT_CYCLES 100
+#define OPERATION_DATA_REQUEST_TIMEOUT_CYCLES 50
 
 #define DEFINE_OPERATION_DATA_CLASS(ClassName, MISO_DB6, MISO_DB9, Tinternal, Texternal, MatchExpr, UpdateExpr, GetExpr) \
   class ClassName final : public OperationDataHelper<MISO_DB6, MISO_DB9, Tinternal, Texternal> { \
