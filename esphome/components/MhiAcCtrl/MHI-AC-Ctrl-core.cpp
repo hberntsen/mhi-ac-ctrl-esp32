@@ -539,11 +539,6 @@ static void mhi_comm_task(void *arg)
           if(mosi_buf[DB4] > 0 && !(mosi_buf[DB4] == 1 && !active_mode)) {
             ESP_LOGW(TAG, "DB4 error %i", mosi_buf[DB4]);
           }
-
-          uint8_t current_error = mosi_buf[DB4];
-          if (current_error != spi_state.error_code_get()) {
-            spi_state.error_code_set(current_error);
-          }
           
           operation_data_state.on_mosi(std::span{mosi_buf}.first<DB13>());
 
