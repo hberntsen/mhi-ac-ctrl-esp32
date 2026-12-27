@@ -55,6 +55,7 @@ CONF_OUTDOOR_EXPANSION_VALVE_PULSE_RATE = "outdoor_expansion_valve_pulse_rate"
 CONF_ENERGY_USED = "energy_used"
 CONF_LAST_ERROR_NUMBER = "last_error_number"
 CONF_LAST_ERROR_FREEZE_FRAME_LENGTH = "last_error_freeze_frame_length"
+CONF_ERROR_CODE = "error_code"
 
 TYPES = [
     CONF_INTEGRATED_TOTAL_ENERGY,
@@ -82,7 +83,8 @@ TYPES = [
     CONF_OUTDOOR_EXPANSION_VALVE_PULSE_RATE,
     CONF_ENERGY_USED,
     CONF_LAST_ERROR_NUMBER,
-    CONF_LAST_ERROR_FREEZE_FRAME_LENGTH
+    CONF_LAST_ERROR_FREEZE_FRAME_LENGTH,
+    CONF_ERROR_CODE
 ]
 
 MhiFrameErrors = cg.global_ns.class_("MhiFrameErrors", cg.Component, sensor.Sensor)
@@ -271,6 +273,13 @@ CONFIG_SCHEMA = cv.All(
                 accuracy_decimals=0,
                 entity_category=ENTITY_CATEGORY_DIAGNOSTIC,
                 icon="mdi:shield-alert-outline",
+                state_class=STATE_CLASS_MEASUREMENT,
+                unit_of_measurement=UNIT_EMPTY
+            ),
+            cv.Optional(CONF_ERROR_CODE): sensor.sensor_schema(
+                accuracy_decimals=0,
+                entity_category=ENTITY_CATEGORY_DIAGNOSTIC,
+                icon="mdi:alert-circle-outline",
                 state_class=STATE_CLASS_MEASUREMENT,
                 unit_of_measurement=UNIT_EMPTY
             ),
