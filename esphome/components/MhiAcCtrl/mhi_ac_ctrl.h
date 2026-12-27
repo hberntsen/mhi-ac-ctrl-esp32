@@ -423,6 +423,12 @@ public:
             this->target_temperature = 18;
         }
 
+        if (error_code_sensor_) {
+          if (mhi_ac::spi_state.error_code_changed() || std::isnan(error_code_sensor_->get_raw_state())) {
+            error_code_sensor_->publish_state(mhi_ac::spi_state.error_code_get());
+          }
+        }
+
         if(publish_self_state) {
             this->publish_state();
         }
