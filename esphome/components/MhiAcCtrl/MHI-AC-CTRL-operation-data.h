@@ -193,11 +193,6 @@ namespace operation_data {
     mosi_frame[DB11] & 0x20,
     this->last_value)
 
-//  DEFINE_OPERATION_DATA_CLASS(StatusErrorCode, 0x00, 0x00, uint8_t, uint8_t,
-//    true,
-//    mosi_frame[DB4],
-//    this->last_value)
-
   DEFINE_OPERATION_DATA_CLASS(LastErrorCode, 0xc0, 0x45, uint8_t, uint8_t,
     mosi_frame[DB9] == 0x45 && (mosi_frame[DB6] & 0x80) != 0 && mosi_frame[DB10] == 0x11,
     mosi_frame[DB11],
@@ -286,9 +281,9 @@ namespace operation_data {
     void on_miso(std::span<uint8_t, DB10> miso_frame) {
       auto all = this->get_all();
 
-      if (!this->request_next) {
+      if(!this->request_next) {
         this->request_cycles++;
-        if (this->request_cycles >= OPERATION_DATA_REQUEST_TIMEOUT_CYCLES) {
+        if(this->request_cycles >= OPERATION_DATA_REQUEST_TIMEOUT_CYCLES) {
           this->request_next = true;
           this->timeouts++;
           ESP_LOGI("MHI-AC-CTRL-Operation-Data", "Timeout when requesting Operation Data %s",
@@ -296,13 +291,13 @@ namespace operation_data {
         }
       }
 
-      if (this->request_next) {
-        if (miso_frame[DB6] != 0x00 || miso_frame[DB9] != 0x00) {
+      if(this->request_next) {
+        if(miso_frame[DB6] != 0x00 || miso_frame[DB9] != 0x00) {
           ESP_LOGD("MHI-AC-CTRL-Operation-Data", "DB6 or 9 is already set, skipping operation data request");
         } else {
           this->current_requested_ = nullptr;
           // Jump to the next enabled index after the current one
-          for (unsigned i = 0; i < all.size(); i++) {
+          for(unsigned i = 0; i < all.size(); i++) {
             auto all_index = (i + this->cycle_index + 1) % all.size();
             auto x = all[all_index];
             if (x->enabled) {
@@ -340,9 +335,6 @@ namespace operation_data {
       }
 
       if(!match_found) {
-        //if(mosi_frame[DB9] == 0x45 && (mosi_frame[DB6] & 0x80) != 0 && mosi_frame[DB10] == 0x11) {
-        //  ESP_LOGW("MHI-AC-CTRL-Operation-Data", "Last error number: %u", mosi_frame[DB11]);
-        //} else
         if ((mosi_frame[DB6] & 0x08) != 0) { 
           // ignore this data (triggered by requesting 'last_error_number')
           // since currently not easily compatible with this implementation architecture
