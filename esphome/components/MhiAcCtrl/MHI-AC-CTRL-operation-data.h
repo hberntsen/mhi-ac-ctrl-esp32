@@ -291,38 +291,34 @@ namespace operation_data {
 
       if (!this->request_next) {
         this->request_cycles++;
-        if(this->request_cycles >= OPERATION_DATA_REQUEST_TIMEOUT_CYCLES) {
+        if (this->request_cycles >= OPERATION_DATA_REQUEST_TIMEOUT_CYCLES) {
           this->request_next = true;
           this->timeouts++;
-          ESP_LOGI("MHI-AC-CTRL-Operation-Data", "Timeout when requesting Operation Data %s", all[this->cycle_index]->name());
+          ESP_LOGI("MHI-AC-CTRL-Operation-Data", "Timeout when requesting Operation Data %s",
+                   this->current_requested_ ? this->current_requested_->name() : "unknown");
         }
       }
 
-      if(miso_frame[DB6] != 0x00 || miso_frame[DB9] != 0x00) {
-        ESP_LOGD("MHI-AC-CTRL-Operation-Data", "DB6 or 9 is already set, skipping operation data request");
-        return;
-      } 
-
-      if(this->request_next) {
-        this->current_requested_ = nullptr;
-        // Jump to the next enabled index after the current one
-        for(unsigned i = 0; i < all.size(); i++) {
-          auto all_index = (i + this->cycle_index + 1) % all.size();
-          auto x = all[all_index];
-          if(x->enabled) {
-            this->current_requested_ = x;
-            this->cycle_index = all_index;
-            this->request_cycles = 0;
-            this->request_next = false;
-            ESP_LOGD("MHI-AC-CTRL-Operation-Data", "Requested %s", x->name());
-            break;
+      if (this->request_next) {
+        if (miso_frame[DB6] != 0x00 || miso_frame[DB9] != 0x00) {
+          ESP_LOGD("MHI-AC-CTRL-Operation-Data", "DB6 or 9 is already set, skipping operation data request");
+        } else {
+          this->current_requested_ = nullptr;
+          // Jump to the next enabled index after the current one
+          for (unsigned i = 0; i < all.size(); i++) {
+            auto all_index = (i + this->cycle_index + 1) % all.size();
+            auto x = all[all_index];
+            if (x->enabled) {
+              x->request(miso_frame);
+              this->current_requested_ = x;
+              this->cycle_index = all_index;
+              this->request_cycles = 0;
+              this->request_next = false;
+              ESP_LOGD("MHI-AC-CTRL-Operation-Data", "Requested %s", x->name());
+              break;
+            }
           }
         }
-      }
-
-      // Keep asserting the active request on every free MISO frame until answered or timed out
-      if (this->current_requested_ != nullptr && !this->request_next) {
-        this->current_requested_->request(miso_frame);
       }
     }
 
