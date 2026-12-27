@@ -423,9 +423,9 @@ public:
             this->target_temperature = 18;
         }
 
-        if (error_code_sensor_) {
-          if (mhi_ac::spi_state.error_code_changed() || std::isnan(error_code_sensor_->get_raw_state())) {
-            error_code_sensor_->publish_state(mhi_ac::spi_state.error_code_get());
+        if (error_code_number_sensor_) {
+          if (mhi_ac::spi_state.error_code_number_changed() || std::isnan(error_code_number_sensor_->get_raw_state())) {
+            error_code_number_sensor_->publish_state(mhi_ac::spi_state.error_code_number_get());
           }
         }
 
@@ -634,7 +634,7 @@ protected:
     SUB_SENSOR(energy_used)
     SUB_SENSOR(last_error_number)
     SUB_SENSOR(last_error_freeze_frame_length)
-    SUB_SENSOR(error_code)
+    SUB_SENSOR(error_code_number)
 #ifdef USE_BINARY_SENSOR
     SUB_BINARY_SENSOR(defrosting)
 #endif
