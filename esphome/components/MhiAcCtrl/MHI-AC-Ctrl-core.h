@@ -141,8 +141,8 @@ public:
   bool three_d_auto_get() const;
   void three_d_auto_set(bool new_state);
 
-  bool error_code_changed() const;
-  uint8_t error_code_get() const;
+  bool error_code_number_changed() const;
+  uint8_t error_code_number_get() const;
 
   std::array<uint8_t, internal::CBL2> miso_frame_;
   std::array<uint8_t, internal::DB19> mosi_frame_snapshot_;
