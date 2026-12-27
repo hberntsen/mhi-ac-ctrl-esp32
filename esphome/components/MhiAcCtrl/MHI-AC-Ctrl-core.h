@@ -152,6 +152,8 @@ public:
   StaticSemaphore_t miso_semaphore_buffer_;
   SemaphoreHandle_t snapshot_semaphore_handle_;
   StaticSemaphore_t snapshot_semaphore_buffer_;
+
+  uint8_t error_code_val_; // belonging to error_code set/get
 };
 
 class Energy {
