@@ -402,6 +402,38 @@ public:
           }
         }
 
+        if(mhi_ac::spi_state.vanes_updown_changed()
+            || (this->ac_config_.use_long_frame && (mhi_ac::spi_state.vanes_leftright_changed() || mhi_ac::spi_state.three_d_auto_changed()))
+            || first_time) {
+          publish_self_state = true;
+          auto ud = mhi_ac::spi_state.vanes_updown_get();
+          if (ud != mhi_ac::ACVanesUD::Swing && ud != mhi_ac::ACVanesUD::SeeIRRemote) {
+            this->last_vanes_ud_ = ud;
+          }
+          bool v_swing = (ud == mhi_ac::ACVanesUD::Swing);
+
+          if (this->ac_config_.use_long_frame) {
+            auto lr = mhi_ac::spi_state.vanes_leftright_get();
+            bool three_d = mhi_ac::spi_state.three_d_auto_get();
+            if (lr != mhi_ac::ACVanesLR::Swing) {
+              this->last_vanes_lr_ = lr;
+            }
+            bool h_swing = (lr == mhi_ac::ACVanesLR::Swing);
+
+            if (three_d || (v_swing && h_swing)) {
+              this->swing_mode = climate::CLIMATE_SWING_BOTH;
+            } else if (v_swing) {
+              this->swing_mode = climate::CLIMATE_SWING_VERTICAL;
+            } else if (h_swing) {
+              this->swing_mode = climate::CLIMATE_SWING_HORIZONTAL;
+            } else {
+              this->swing_mode = climate::CLIMATE_SWING_OFF;
+            }
+          } else {
+            this->swing_mode = v_swing ? climate::CLIMATE_SWING_VERTICAL : climate::CLIMATE_SWING_OFF;
+          }
+        }
+
         if(climate_current_temperature_sensor_) {
           if(mhi_ac::spi_state.current_temperature_changed() || std::isnan(climate_current_temperature_sensor_->get_raw_state())) {
             climate_current_temperature_sensor_->publish_state(mhi_ac::spi_state.current_temperature_get());
@@ -576,6 +608,46 @@ protected:
               ESP_LOGW(TAG, "Unrecognised fan mode received");
           }
         }
+
+        if (call.get_swing_mode().has_value()) {
+          if (this->ac_config_.use_long_frame) {
+            mhi_ac::spi_state.three_d_auto_set(false);
+          }
+          switch (*call.get_swing_mode()) {
+            case climate::CLIMATE_SWING_OFF:
+              mhi_ac::spi_state.vanes_updown_set(this->last_vanes_ud_);
+              if (this->ac_config_.use_long_frame) {
+                mhi_ac::spi_state.vanes_leftright_set(this->last_vanes_lr_);
+              }
+              break;
+            case climate::CLIMATE_SWING_VERTICAL:
+              mhi_ac::spi_state.vanes_updown_set(mhi_ac::ACVanesUD::Swing);
+              if (this->ac_config_.use_long_frame) {
+                mhi_ac::spi_state.vanes_leftright_set(this->last_vanes_lr_);
+              }
+              break;
+            case climate::CLIMATE_SWING_HORIZONTAL:
+              mhi_ac::spi_state.vanes_updown_set(this->last_vanes_ud_);
+              if (this->ac_config_.use_long_frame) {
+                mhi_ac::spi_state.vanes_leftright_set(mhi_ac::ACVanesLR::Swing);
+              }
+              break;
+            case climate::CLIMATE_SWING_BOTH:
+              mhi_ac::spi_state.vanes_updown_set(mhi_ac::ACVanesUD::Swing);
+              if (this->ac_config_.use_long_frame) {
+                mhi_ac::spi_state.vanes_leftright_set(mhi_ac::ACVanesLR::Swing);
+              }
+              break;
+            default:
+              break;
+          }
+        }
+
+        #ifdef USE_SELECT
+        if (this->vanes_lr_select_ != nullptr) {
+          mhi_ac::spi_state.vanes_leftright_set(this->last_vanes_lr_);
+        }
+        #endif
     }
 
     /// Return the traits of this controller.
@@ -590,15 +662,11 @@ protected:
         traits.set_visual_temperature_step(this->temperature_step_);
         traits.set_visual_current_temperature_step(0.25);
         traits.set_supported_fan_modes({ CLIMATE_FAN_QUIET, CLIMATE_FAN_LOW, CLIMATE_FAN_MEDIUM, CLIMATE_FAN_HIGH, CLIMATE_FAN_AUTO });
-        #ifdef USE_SELECT
-        if (this->vanes_lr_select_ != nullptr) {
+        if (this->ac_config_.use_long_frame) {
           traits.set_supported_swing_modes({ CLIMATE_SWING_OFF, CLIMATE_SWING_BOTH, CLIMATE_SWING_VERTICAL, CLIMATE_SWING_HORIZONTAL });
         } else {
           traits.set_supported_swing_modes({ CLIMATE_SWING_OFF, CLIMATE_SWING_VERTICAL });
         }
-        #else
-        traits.set_supported_swing_modes({ CLIMATE_SWING_OFF, CLIMATE_SWING_VERTICAL });
-        #endif
         return traits;
     }
 
