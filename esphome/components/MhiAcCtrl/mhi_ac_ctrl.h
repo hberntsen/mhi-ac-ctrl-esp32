@@ -628,6 +628,7 @@ protected:
     SUB_SENSOR(energy_used)
     SUB_SENSOR(last_error_number)
     SUB_SENSOR(last_error_freeze_frame_length)
+    SUB_SENSOR(error_code)
 #ifdef USE_BINARY_SENSOR
     SUB_BINARY_SENSOR(defrosting)
 #endif
