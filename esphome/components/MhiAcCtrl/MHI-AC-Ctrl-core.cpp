@@ -217,6 +217,14 @@ float SpiState::current_temperature_get() const {
   return ((int)this->mosi_frame_snapshot_[DB3] - 61) / 4.0;
 }
 
+bool SpiState::error_code_number_changed() const {
+    return this->mosi_frame_snapshot_[DB4] != this->mosi_frame_snapshot_prev_[DB4];
+}
+
+uint8_t SpiState::error_code_number_get() const {
+    return this->mosi_frame_snapshot_[DB4];
+}
+
 void SpiState::external_room_temperature_set(float value) {
   xSemaphoreTake(this->miso_semaphore_handle_, portMAX_DELAY);
   if(isnan(value)) {
@@ -531,7 +539,7 @@ static void mhi_comm_task(void *arg)
           if(mosi_buf[DB4] > 0 && !(mosi_buf[DB4] == 1 && !active_mode)) {
             ESP_LOGW(TAG, "DB4 error %i", mosi_buf[DB4]);
           }
-
+          
           operation_data_state.on_mosi(std::span{mosi_buf}.first<DB13>());
 
           if(mosi_buf[DB9] == 0x90 && (mosi_buf[DB6] & 0x80) == 0 && (mosi_buf[DB10] & 0x30) == 0x10) {
