@@ -217,11 +217,11 @@ float SpiState::current_temperature_get() const {
   return ((int)this->mosi_frame_snapshot_[DB3] - 61) / 4.0;
 }
 
-bool SpiState::error_code_changed() const {
+bool SpiState::error_code_number_changed() const {
     return this->mosi_frame_snapshot_[DB4] != this->mosi_frame_snapshot_prev_[DB4];
 }
 
-uint8_t SpiState::error_code_get() const {
+uint8_t SpiState::error_code_number_get() const {
     return this->mosi_frame_snapshot_[DB4];
 }
 
