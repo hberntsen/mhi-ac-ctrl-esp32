@@ -590,7 +590,15 @@ protected:
         traits.set_visual_temperature_step(this->temperature_step_);
         traits.set_visual_current_temperature_step(0.25);
         traits.set_supported_fan_modes({ CLIMATE_FAN_QUIET, CLIMATE_FAN_LOW, CLIMATE_FAN_MEDIUM, CLIMATE_FAN_HIGH, CLIMATE_FAN_AUTO });
-        //traits.set_supported_swing_modes({ CLIMATE_SWING_VERTICAL });
+        #ifdef USE_SELECT
+        if (this->vanes_lr_select_ != nullptr) {
+          traits.set_supported_swing_modes({ CLIMATE_SWING_OFF, CLIMATE_SWING_BOTH, CLIMATE_SWING_VERTICAL, CLIMATE_SWING_HORIZONTAL });
+        } else {
+          traits.set_supported_swing_modes({ CLIMATE_SWING_OFF, CLIMATE_SWING_VERTICAL });
+        }
+        #else
+        traits.set_supported_swing_modes({ CLIMATE_SWING_OFF, CLIMATE_SWING_VERTICAL });
+        #endif
         return traits;
     }
 
