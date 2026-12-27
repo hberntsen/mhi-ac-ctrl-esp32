@@ -60,7 +60,7 @@
           "hatch_smoothing_level": 0,
           "hatch_smoothing_value": 0.1,
           "hatch_thickness": 1.0,
-          "min_clearance": 0.3,
+          "min_clearance": 0.2,
           "min_island_area": 10.0,
           "min_thickness": 0.25,
           "pad_connection": 1,
@@ -271,7 +271,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": "v1.2"
+      "sch_revision": "v1.5"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -573,8 +573,10 @@
       "idf": "",
       "netlist": "",
       "plot": "",
+      "pos_files": "",
       "specctra_dsn": "",
-      "step": "",
+      "step": "MHI-AC-CTRL-C5.step",
+      "svg": "",
       "vrml": ""
     },
     "page_layout_descr_file": ""
@@ -701,10 +703,12 @@
     "page_layout_descr_file": "",
     "plot_directory": "",
     "reuse_designators": true,
+    "space_save_all_events": true,
     "spice_current_sheet_as_root": false,
     "spice_external_command": "spice \"%I\"",
     "spice_model_current_sheet_as_root": true,
     "spice_save_all_currents": false,
+    "spice_save_all_dissipations": false,
     "spice_save_all_voltages": false,
     "subpart_first_id": 65,
     "subpart_id_separator": 0,
@@ -715,7 +719,7 @@
         "uuid": "0fd8cb1d-6c9c-45a0-8073-a10ed4b2a641"
       }
     ],
-    "used_designators": "#PWR1-22,C1-4,D1,J1,L1,Q1-3,R1-7,U1-5",
+    "used_designators": "#PWR1-29,C1-11,D1,J1,L1,Q1-3,R1-7,U1-5",
     "variants": []
   },
   "sheets": [

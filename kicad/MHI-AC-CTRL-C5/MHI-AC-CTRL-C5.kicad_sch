@@ -7,7 +7,7 @@
 	(title_block
 		(title "MHI-AC-CTRL-C5")
 		(date "2026-12-20")
-		(rev "v1.2")
+		(rev "v1.5")
 		(company "PRO-Grammatuur B.V.")
 	)
 	(lib_symbols
@@ -2812,6 +2812,12 @@
 		(uuid "05780e58-6ba3-414e-9b5e-df784601c2ca")
 	)
 	(junction
+		(at 54.61 67.31)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2038d6fa-dcb5-4354-806d-9186b27d6a0d")
+	)
+	(junction
 		(at 77.47 76.2)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2822,6 +2828,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "4f0147cd-eaf7-4507-a382-0d23406c79e3")
+	)
+	(junction
+		(at 54.61 90.17)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5bbe2f07-0c49-4195-850b-0e8fe438b64d")
 	)
 	(junction
 		(at 44.45 44.45)
@@ -2836,16 +2848,34 @@
 		(uuid "6dbe70bd-e964-41e1-bb29-3edcf402238f")
 	)
 	(junction
+		(at 54.61 111.76)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "709d88f2-6261-49ce-899b-11005b216366")
+	)
+	(junction
 		(at 77.47 120.65)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7af68cf3-3482-446d-85b4-09ea5c41c5fb")
 	)
 	(junction
-		(at 46.99 44.45)
+		(at 77.47 90.17)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "99778ee0-9616-4e2a-bbde-1e0ce31dbf9c")
+		(uuid "7f3e5d4a-313b-4b21-b541-e88c4aa6c979")
+	)
+	(junction
+		(at 182.88 93.98)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7f3fa373-d906-4122-8aa6-4bb61d077548")
+	)
+	(junction
+		(at 77.47 67.31)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9ab76aa4-417d-4c41-bab2-4db6ba038984")
 	)
 	(junction
 		(at 167.64 76.2)
@@ -2860,6 +2890,12 @@
 		(uuid "b032a089-fe9f-49ed-bfce-04e8c83b0000")
 	)
 	(junction
+		(at 46.99 44.45)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b0c0fd30-4d69-4656-b9aa-6d8e8240874f")
+	)
+	(junction
 		(at 175.26 76.2)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2870,6 +2906,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e1b05bd6-02aa-48c8-a567-19eaddd28cdc")
+	)
+	(junction
+		(at 77.47 111.76)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ebdc2a6c-ac63-4855-b7c4-b38d6e887c7a")
 	)
 	(no_connect
 		(at 127 73.66)
@@ -3075,6 +3117,16 @@
 	)
 	(wire
 		(pts
+			(xy 46.99 44.45) (xy 53.34 44.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "29704f1e-73c0-46d4-8ab9-ca7920a3aa93")
+	)
+	(wire
+		(pts
 			(xy 182.88 97.79) (xy 165.1 97.79)
 		)
 		(stroke
@@ -3135,16 +3187,6 @@
 	)
 	(wire
 		(pts
-			(xy 46.99 44.45) (xy 53.34 44.45)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "49874c3f-56e5-4fa5-bba8-ed7eeee4abca")
-	)
-	(wire
-		(pts
 			(xy 49.53 76.2) (xy 54.61 76.2)
 		)
 		(stroke
@@ -3152,6 +3194,16 @@
 			(type default)
 		)
 		(uuid "4e451f1f-6691-45d5-9f41-0aaaec6da46e")
+	)
+	(wire
+		(pts
+			(xy 81.28 67.31) (xy 77.47 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "500580c6-6f2b-4d31-aaec-1a6898464bd2")
 	)
 	(wire
 		(pts
@@ -3315,6 +3367,16 @@
 	)
 	(wire
 		(pts
+			(xy 81.28 111.76) (xy 77.47 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8a7b9c69-fb69-499d-9d68-bf598098d9a1")
+	)
+	(wire
+		(pts
 			(xy 77.47 120.65) (xy 173.99 120.65)
 		)
 		(stroke
@@ -3322,6 +3384,16 @@
 			(type default)
 		)
 		(uuid "8df525f8-bb89-4804-a59b-03ed5808b0f1")
+	)
+	(wire
+		(pts
+			(xy 182.88 93.98) (xy 187.96 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8ef0078c-1d01-41e6-86bf-480bf714438a")
 	)
 	(wire
 		(pts
@@ -3492,6 +3564,16 @@
 			(type default)
 		)
 		(uuid "d83e7329-cc04-41d8-b8e5-abbc871f7278")
+	)
+	(wire
+		(pts
+			(xy 81.28 90.17) (xy 77.47 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d8c07b2b-80de-442d-aa3b-4bcb8ac27d55")
 	)
 	(wire
 		(pts
@@ -4254,6 +4336,163 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C")
+		(at 58.42 90.17 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "25d5339c-dbbe-408d-99a7-d0a9f706352b")
+		(property "Reference" "C9"
+			(at 58.42 82.55 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100n"
+			(at 58.42 85.09 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+			(at 62.23 89.2048 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 58.42 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 58.42 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "743e32d9-e230-4019-9e63-8aac820ddcc1")
+		)
+		(pin "2"
+			(uuid "1615a4c8-40e0-4047-84f8-66a014eaf7d8")
+		)
+		(instances
+			(project "MHI-AC-CTRL-C5"
+				(path "/0fd8cb1d-6c9c-45a0-8073-a10ed4b2a641"
+					(reference "C9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 62.23 67.31 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "30f3b20e-c088-498f-9408-142f1ecd6e42")
+		(property "Reference" "#PWR026"
+			(at 62.23 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 62.23 71.374 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 62.23 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 62.23 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 62.23 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0798bb47-6265-47b5-8726-ea72c2629cb2")
+		)
+		(instances
+			(project "MHI-AC-CTRL-C5"
+				(path "/0fd8cb1d-6c9c-45a0-8073-a10ed4b2a641"
+					(reference "#PWR026")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Transistor_FET:BSS138")
 		(at 67.31 101.6 90)
 		(unit 1)
@@ -4496,6 +4735,86 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C")
+		(at 58.42 67.31 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "3658a37d-84c5-45ac-a226-11e30f21f5a5")
+		(property "Reference" "C8"
+			(at 58.42 59.69 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100n"
+			(at 58.42 62.23 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+			(at 62.23 66.3448 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 58.42 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 58.42 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3952154d-a54e-4419-8c2d-cb92ae6ffacf")
+		)
+		(pin "2"
+			(uuid "cde161fb-8001-4ea2-b954-004a999d9db5")
+		)
+		(instances
+			(project "MHI-AC-CTRL-C5"
+				(path "/0fd8cb1d-6c9c-45a0-8073-a10ed4b2a641"
+					(reference "C8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+5V")
 		(at 175.26 76.2 0)
 		(unit 1)
@@ -4649,6 +4968,167 @@
 			(project "MHI-AC-CTRL-C5"
 				(path "/0fd8cb1d-6c9c-45a0-8073-a10ed4b2a641"
 					(reference "R7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 85.09 111.76 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "3fb38990-cb9d-4ba4-bfb3-ed382d8f0ee1")
+		(property "Reference" "C7"
+			(at 85.09 104.14 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100n"
+			(at 85.09 106.68 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+			(at 88.9 110.7948 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 85.09 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 85.09 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7b00a0a0-9a4c-4a82-8c7c-c9e31179fd93")
+		)
+		(pin "2"
+			(uuid "3aeefef8-a094-4779-a80b-9851e18ce0be")
+		)
+		(instances
+			(project "MHI-AC-CTRL-C5"
+				(path "/0fd8cb1d-6c9c-45a0-8073-a10ed4b2a641"
+					(reference "C7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 187.96 97.79 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "41bba0f3-1350-49ff-a367-d393bacf6712")
+		(property "Reference" "C11"
+			(at 189.992 94.742 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "10uF"
+			(at 189.992 91.948 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
+			(at 186.9948 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 187.96 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 187.96 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "b0edccc7-33bb-4cdd-af27-ed83575773c9")
+		)
+		(pin "1"
+			(uuid "0684df8e-8328-4156-86b1-640f0ec45395")
+		)
+		(instances
+			(project "MHI-AC-CTRL-C5"
+				(path "/0fd8cb1d-6c9c-45a0-8073-a10ed4b2a641"
+					(reference "C11")
 					(unit 1)
 				)
 			)
@@ -4811,6 +5291,86 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C")
+		(at 85.09 67.31 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "4c8a9f54-c12e-4c7e-8865-8f34167b5523")
+		(property "Reference" "C5"
+			(at 85.09 59.69 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100n"
+			(at 85.09 62.23 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+			(at 88.9 66.3448 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 85.09 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 85.09 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ba278c04-d943-419f-bf94-ccd4bb1cfe6b")
+		)
+		(pin "2"
+			(uuid "b00813a3-a082-45ca-a421-9c982c22d917")
+		)
+		(instances
+			(project "MHI-AC-CTRL-C5"
+				(path "/0fd8cb1d-6c9c-45a0-8073-a10ed4b2a641"
+					(reference "C5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+3.3V")
 		(at 73.66 83.82 0)
 		(unit 1)
@@ -4883,6 +5443,83 @@
 			(project "MHI-AC-CTRL-C5"
 				(path "/0fd8cb1d-6c9c-45a0-8073-a10ed4b2a641"
 					(reference "#PWR08")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 62.23 111.76 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "51bb7734-3958-41cc-a65a-7de576b2e49c")
+		(property "Reference" "#PWR028"
+			(at 62.23 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 62.23 115.824 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 62.23 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 62.23 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 62.23 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8adb8ad2-3a3a-4c9a-9933-3d7094a43843")
+		)
+		(instances
+			(project "MHI-AC-CTRL-C5"
+				(path "/0fd8cb1d-6c9c-45a0-8073-a10ed4b2a641"
+					(reference "#PWR028")
 					(unit 1)
 				)
 			)
@@ -5370,6 +6007,240 @@
 			(project "MHI-AC-CTRL-C5"
 				(path "/0fd8cb1d-6c9c-45a0-8073-a10ed4b2a641"
 					(reference "#PWR018")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 88.9 111.76 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "71306c8c-486f-485b-8608-9b64ed80fa62")
+		(property "Reference" "#PWR025"
+			(at 88.9 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 88.9 115.824 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 88.9 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 88.9 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 88.9 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6799bbab-f453-4bd9-90cb-ea1675183541")
+		)
+		(instances
+			(project "MHI-AC-CTRL-C5"
+				(path "/0fd8cb1d-6c9c-45a0-8073-a10ed4b2a641"
+					(reference "#PWR025")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 85.09 90.17 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "77a55564-6262-462a-a3bc-92647b9910c6")
+		(property "Reference" "C6"
+			(at 85.09 82.55 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100n"
+			(at 85.09 85.09 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+			(at 88.9 89.2048 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 85.09 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 85.09 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "41224b2f-36e3-44fb-8ef7-5a46bbcefbaf")
+		)
+		(pin "2"
+			(uuid "0fa55823-71f8-4230-804d-6fbfd3ee35d6")
+		)
+		(instances
+			(project "MHI-AC-CTRL-C5"
+				(path "/0fd8cb1d-6c9c-45a0-8073-a10ed4b2a641"
+					(reference "C6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 88.9 67.31 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7f41ad72-5269-4095-896d-be4390b192be")
+		(property "Reference" "#PWR023"
+			(at 88.9 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 88.9 71.374 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 88.9 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 88.9 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 88.9 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e848eed1-9238-47d6-9847-2a05532792b7")
+		)
+		(instances
+			(project "MHI-AC-CTRL-C5"
+				(path "/0fd8cb1d-6c9c-45a0-8073-a10ed4b2a641"
+					(reference "#PWR023")
 					(unit 1)
 				)
 			)
@@ -5930,6 +6801,83 @@
 			(project "MHI-AC-CTRL-C5"
 				(path "/0fd8cb1d-6c9c-45a0-8073-a10ed4b2a641"
 					(reference "J1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 62.23 90.17 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a067e847-ecad-4855-b14a-af5df4652087")
+		(property "Reference" "#PWR027"
+			(at 62.23 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 62.23 94.234 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 62.23 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 62.23 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 62.23 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2a7aff92-5436-4f29-b27a-08b972acaf3a")
+		)
+		(instances
+			(project "MHI-AC-CTRL-C5"
+				(path "/0fd8cb1d-6c9c-45a0-8073-a10ed4b2a641"
+					(reference "#PWR027")
 					(unit 1)
 				)
 			)
@@ -6559,6 +7507,86 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C")
+		(at 58.42 111.76 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "e6ebdd70-2a92-4d09-badb-6ccf13473998")
+		(property "Reference" "C10"
+			(at 58.42 104.14 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100n"
+			(at 58.42 106.68 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+			(at 62.23 110.7948 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 58.42 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 58.42 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f479f220-d6b8-4271-a90d-e9ce97570cf4")
+		)
+		(pin "2"
+			(uuid "7d1e9379-4a19-41dd-bd47-78bb8d4391db")
+		)
+		(instances
+			(project "MHI-AC-CTRL-C5"
+				(path "/0fd8cb1d-6c9c-45a0-8073-a10ed4b2a641"
+					(reference "C10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 54.61 95.25 0)
 		(unit 1)
@@ -7104,6 +8132,83 @@
 	)
 	(symbol
 		(lib_id "power:GND")
+		(at 187.96 101.6 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f398a402-3a57-4bb5-8fe7-c499d0185131")
+		(property "Reference" "#PWR029"
+			(at 187.96 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 187.96 105.664 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 187.96 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 187.96 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 187.96 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d6ef5698-2b6b-4516-95c4-1f20cee104c0")
+		)
+		(instances
+			(project "MHI-AC-CTRL-C5"
+				(path "/0fd8cb1d-6c9c-45a0-8073-a10ed4b2a641"
+					(reference "#PWR029")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
 		(at 163.83 64.77 0)
 		(unit 1)
 		(body_style 1)
@@ -7252,6 +8357,83 @@
 			(project "MHI-AC-CTRL-C5"
 				(path "/0fd8cb1d-6c9c-45a0-8073-a10ed4b2a641"
 					(reference "#PWR01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 88.9 90.17 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "fe492b17-85c3-49fc-a242-9e9aa88339f4")
+		(property "Reference" "#PWR024"
+			(at 88.9 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 88.9 94.234 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 88.9 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 88.9 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 88.9 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ce46030d-752d-40a6-b9b0-d7543c266e45")
+		)
+		(instances
+			(project "MHI-AC-CTRL-C5"
+				(path "/0fd8cb1d-6c9c-45a0-8073-a10ed4b2a641"
+					(reference "#PWR024")
 					(unit 1)
 				)
 			)
