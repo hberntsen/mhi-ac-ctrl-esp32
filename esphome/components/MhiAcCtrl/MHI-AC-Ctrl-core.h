@@ -142,7 +142,6 @@ public:
   void three_d_auto_set(bool new_state);
 
   bool error_code_changed() const;
-  void error_code_set(uint8_t code);
   uint8_t error_code_get() const;
 
   std::array<uint8_t, internal::CBL2> miso_frame_;
@@ -152,8 +151,6 @@ public:
   StaticSemaphore_t miso_semaphore_buffer_;
   SemaphoreHandle_t snapshot_semaphore_handle_;
   StaticSemaphore_t snapshot_semaphore_buffer_;
-
-  uint8_t error_code_val_; // belonging to error_code set/get
 };
 
 class Energy {
