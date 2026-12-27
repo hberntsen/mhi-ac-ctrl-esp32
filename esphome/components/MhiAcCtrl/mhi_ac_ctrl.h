@@ -642,12 +642,6 @@ protected:
               break;
           }
         }
-
-        #ifdef USE_SELECT
-        if (this->vanes_lr_select_ != nullptr) {
-          mhi_ac::spi_state.vanes_leftright_set(this->last_vanes_lr_);
-        }
-        #endif
     }
 
     /// Return the traits of this controller.
@@ -678,7 +672,8 @@ protected:
     // But not all: https://github.com/hberntsen/mhi-ac-ctrl-esp32-c3/issues/14#issue-2828862442, so you an override it
     // if needed in the esphome yaml
     const float temperature_step_ { 1.0f };
-    const char* custom_fan_ultra_low = "Ultra Low";
+    mhi_ac::ACVanesUD last_vanes_ud_ { mhi_ac::ACVanesUD::UpCenter };
+    mhi_ac::ACVanesLR last_vanes_lr_ { mhi_ac::ACVanesLR::Center };
 
     SUB_SENSOR(climate_current_temperature)
 
