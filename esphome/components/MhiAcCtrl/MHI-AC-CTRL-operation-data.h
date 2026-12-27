@@ -29,7 +29,7 @@ namespace operation_data {
   public:
     virtual const char* name() const = 0;
 
-    virtual void request(std::span<uint8_t, DB10> miso_frame);
+    virtual void request(std::span<uint8_t, DB13> miso_frame);
 
     /// Returns true when this operationdata matches this mosi frame
     virtual bool matches(const std::span<uint8_t, DB13> mosi_frame) = 0;
@@ -52,9 +52,12 @@ namespace operation_data {
   class OperationDataHelper: public OperationData {
   public:
 
-    void request(std::span<uint8_t, DB10> miso_frame) override {
+    void request(std::span<uint8_t, DB13> miso_frame) override {
       miso_frame[DB6] = MISO_DB6;
       miso_frame[DB9] = MISO_DB9;
+      miso_frame[DB10] = 0xff;
+      miso_frame[DB11] = 0xff;
+      miso_frame[DB12] = 0xff;
     }
 
     bool was_changed() const {
@@ -283,7 +286,7 @@ namespace operation_data {
       xSemaphoreGive(this->value_semaphore_handle_);
     }
 
-    void on_miso(std::span<uint8_t, DB10> miso_frame) {
+    void on_miso(std::span<uint8_t, DB13> miso_frame) {
       auto all = this->get_all();
 
       if (!this->request_next) {
