@@ -429,7 +429,7 @@ static void mhi_comm_task(void *arg)
           if (double_frame && xSemaphoreTake(spi_state.miso_semaphore_handle_, 0) == pdTRUE) {
             // Copy the changed settings into the miso_buf. Will be cleared from the spi_state on a successful
             // transaction
-            operation_data_state.on_miso(std::span{spi_state.miso_frame_}.first<DB13>());
+            operation_data_state.on_miso(std::span{spi_state.miso_frame_}.first<DB10>());
 
             std::copy(spi_state.miso_frame_.begin(), spi_state.miso_frame_.end(), miso_buf.begin());
             xSemaphoreGive(spi_state.miso_semaphore_handle_);
