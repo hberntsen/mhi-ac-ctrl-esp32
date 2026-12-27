@@ -385,7 +385,7 @@ public:
           publish_self_state = true;
           switch(mhi_ac::spi_state.fan_get()) {
             case mhi_ac::ACFan::speed_1:
-              this->set_custom_fan_mode_(custom_fan_ultra_low);
+              this->set_fan_mode_(climate::CLIMATE_FAN_QUIET);
               break;
             case mhi_ac::ACFan::speed_2:
               this->set_fan_mode_(climate::CLIMATE_FAN_LOW);
@@ -556,14 +556,7 @@ protected:
           }
         }
 
-        if (call.has_custom_fan_mode()) {
-          const esphome::StringRef fan_mode = call.get_custom_fan_mode();
-          if(fan_mode == custom_fan_ultra_low) {
-            mhi_ac::spi_state.fan_set(mhi_ac::ACFan::speed_1);
-          } else {
-              ESP_LOGW(TAG, "Unsupported custom fan mode: %s", fan_mode.c_str());
-          }
-        } else if (call.get_fan_mode().has_value()) {
+        if (call.get_fan_mode().has_value()) {
           auto fan_mode = *call.get_fan_mode();
           switch(fan_mode) {
             case climate::CLIMATE_FAN_AUTO:
@@ -577,6 +570,9 @@ protected:
               break;
             case climate::CLIMATE_FAN_LOW:
               mhi_ac::spi_state.fan_set(mhi_ac::ACFan::speed_2);
+              break;
+            case climate::CLIMATE_FAN_QUIET:
+              mhi_ac::spi_state.fan_set(mhi_ac::ACFan::speed_1);
               break;
             default:
               ESP_LOGW(TAG, "Unrecognised fan mode received");
@@ -595,7 +591,7 @@ protected:
         traits.set_visual_max_temperature(this->maximum_temperature_);
         traits.set_visual_temperature_step(this->temperature_step_);
         traits.set_visual_current_temperature_step(0.25);
-        traits.set_supported_fan_modes({ CLIMATE_FAN_LOW, CLIMATE_FAN_MEDIUM, CLIMATE_FAN_HIGH, CLIMATE_FAN_AUTO });
+        traits.set_supported_fan_modes({ CLIMATE_FAN_QUIET, CLIMATE_FAN_LOW, CLIMATE_FAN_MEDIUM, CLIMATE_FAN_HIGH, CLIMATE_FAN_AUTO });
         //traits.set_supported_swing_modes({ CLIMATE_SWING_VERTICAL });
         return traits;
     }
