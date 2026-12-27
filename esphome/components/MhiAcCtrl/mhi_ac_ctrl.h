@@ -250,8 +250,6 @@ public:
 
     void setup() override
     {
-        this->set_supported_custom_fan_modes({ custom_fan_ultra_low });
-
         if(this->operation_data_visible_timeouts_sensor_) {
           this->operation_data_visible_timeouts_sensor_->publish_state(0);
         }
