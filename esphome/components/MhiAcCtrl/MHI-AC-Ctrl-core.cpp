@@ -217,6 +217,14 @@ float SpiState::current_temperature_get() const {
   return ((int)this->mosi_frame_snapshot_[DB3] - 61) / 4.0;
 }
 
+bool SpiState::error_code_changed() const {
+    return this->mosi_frame_snapshot_[DB4] != this->mosi_frame_snapshot_prev_[DB4];
+}
+
+uint8_t SpiState::error_code_get() const {
+    return this->mosi_frame_snapshot_[DB4];
+}
+
 void SpiState::external_room_temperature_set(float value) {
   xSemaphoreTake(this->miso_semaphore_handle_, portMAX_DELAY);
   if(isnan(value)) {
