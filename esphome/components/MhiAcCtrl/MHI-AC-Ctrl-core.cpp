@@ -222,6 +222,7 @@ bool SpiState::error_code_changed() const {
 }
 
 uint8_t SpiState::error_code_get() const {
+    return 10; // test
     return this->mosi_frame_snapshot_[DB4];
 }
 
