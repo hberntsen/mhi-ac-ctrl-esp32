@@ -16,7 +16,6 @@ TYPES = [
 CONFIG_SCHEMA = cv.All(
     cv.Schema(
         {
-            cv.GenerateID(): cv.declare_id(MhiAcCtrl),
             cv.GenerateID(CONF_MHI_AC_CTRL_ID): cv.use_id(MhiAcCtrl),
             cv.Optional(CONF_DEFROSTING): binary_sensor.binary_sensor_schema(
                 device_class=DEVICE_CLASS_RUNNING,

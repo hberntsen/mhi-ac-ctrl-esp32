@@ -20,7 +20,6 @@ MhiSilentOperation = cg.global_ns.class_("MhiSilentOperation", switch.Switch)
 CONFIG_SCHEMA = cv.All(
     cv.Schema(
         {
-            cv.GenerateID(): cv.declare_id(MhiAcCtrl),
             cv.GenerateID(CONF_MHI_AC_CTRL_ID): cv.use_id(MhiAcCtrl),
             cv.Optional(CONF_ACTIVE_MODE): switch.switch_schema(
                 class_=MhiActiveMode,

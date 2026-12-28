@@ -6,7 +6,6 @@
 # the AC. That means all the trickery has to happen in the yaml file, which
 # this example will show.
 substitutions:
-  mhi_device_id: "mhi_ac_example"
   # Unique device ID in HA
   device_id: "ac_example"
   # Unique device name in HA (sensor names will be prefixed by this name)
@@ -41,7 +40,6 @@ esp32_ble_tracker:
 #bluetooth_proxy:
 
 MhiAcCtrl:
-  id: ${mhi_device_id}
   mosi_pin: GPIO7
   miso_pin: GPIO2
   sclk_pin: GPIO6
@@ -51,7 +49,6 @@ MhiAcCtrl:
 
 climate:
   - platform: MhiAcCtrl
-    mhi_ac_ctrl_id: ${mhi_device_id}
     id: ${device_id}
     name: "${device_name}"
     visual:
@@ -66,7 +63,6 @@ climate:
 
 sensor:
   - platform: MhiAcCtrl
-    mhi_ac_ctrl_id: ${mhi_device_id}
     # The current temperature in the climate component will use the filtered
     # value from this sensor.
     #
@@ -205,7 +201,6 @@ number:
 
 switch:
   - platform: MhiAcCtrl
-    mhi_ac_ctrl_id: ${mhi_device_id}
     active_mode:
       name: Active mode
       id: ${device_id}_active_mode

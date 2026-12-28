@@ -1,5 +1,4 @@
 substitutions:
-  mhi_device_id: "mhi_ac_example"
   # Unique device ID in HA
   device_id: "ac_example"
   # Unique device name in HA (sensor names will be prefixed by this name)
@@ -25,7 +24,6 @@ logger:
   level: INFO
 
 MhiAcCtrl:
-  id: ${mhi_device_id}
   mosi_pin: GPIO7 # GPIO48 for UAC
   miso_pin: GPIO2 # GPIO34 for UAC
   sclk_pin: GPIO6 # GPIO21 for UAC
@@ -38,7 +36,6 @@ MhiAcCtrl:
 
 climate:
   - platform: MhiAcCtrl
-    mhi_ac_ctrl_id: ${mhi_device_id}
     id: ${device_id}
     name: "${device_name}"
     # For AC units that support .5 degree steps of the target temperature.
@@ -50,7 +47,6 @@ climate:
 
 select:
   - platform: MhiAcCtrl
-    mhi_ac_ctrl_id: ${mhi_device_id}
     vanes_ud:
       name: Vanes Up Down
       id: ${device_id}_vanes_ud
@@ -62,7 +58,6 @@ select:
 
 sensor:
   - platform: MhiAcCtrl
-    mhi_ac_ctrl_id: ${mhi_device_id}
     # Counts SPI frames that did not look right. Usually a few at boot or when
     # switching active mode
     frame_errors:
@@ -200,7 +195,6 @@ sensor:
 
 binary_sensor:
   - platform: MhiAcCtrl
-    mhi_ac_ctrl_id: ${mhi_device_id}
     # Defrosting sensor via operation data
     defrosting:
       name: Defrosting
@@ -217,7 +211,6 @@ binary_sensor:
 
 switch:
   - platform: MhiAcCtrl
-    mhi_ac_ctrl_id: ${mhi_device_id}
 
     # When active mode is disabled we will only listen passively, so no data
     # whatsoever is sent to the AC. It is disabled by default as a safety feature:
