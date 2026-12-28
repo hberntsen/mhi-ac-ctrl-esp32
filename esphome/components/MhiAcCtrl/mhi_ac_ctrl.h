@@ -250,8 +250,6 @@ public:
 
     void setup() override
     {
-        this->set_supported_custom_fan_modes({ custom_fan_ultra_low });
-
         if(this->operation_data_visible_timeouts_sensor_) {
           this->operation_data_visible_timeouts_sensor_->publish_state(0);
         }
@@ -383,7 +381,7 @@ public:
           publish_self_state = true;
           switch(mhi_ac::spi_state.fan_get()) {
             case mhi_ac::ACFan::speed_1:
-              this->set_custom_fan_mode_(custom_fan_ultra_low);
+              this->set_fan_mode_(climate::CLIMATE_FAN_QUIET);
               break;
             case mhi_ac::ACFan::speed_2:
               this->set_fan_mode_(climate::CLIMATE_FAN_LOW);
@@ -399,6 +397,38 @@ public:
               break;
             default:
                 break;
+          }
+        }
+
+        if(mhi_ac::spi_state.vanes_updown_changed()
+            || (this->ac_config_.use_long_frame && (mhi_ac::spi_state.vanes_leftright_changed() || mhi_ac::spi_state.three_d_auto_changed()))
+            || first_time) {
+          publish_self_state = true;
+          auto ud = mhi_ac::spi_state.vanes_updown_get();
+          if (ud != mhi_ac::ACVanesUD::Swing && ud != mhi_ac::ACVanesUD::SeeIRRemote) {
+            this->last_vanes_ud_ = ud;
+          }
+          bool v_swing = (ud == mhi_ac::ACVanesUD::Swing);
+
+          if (this->ac_config_.use_long_frame) {
+            auto lr = mhi_ac::spi_state.vanes_leftright_get();
+            bool three_d = mhi_ac::spi_state.three_d_auto_get();
+            if (lr != mhi_ac::ACVanesLR::Swing) {
+              this->last_vanes_lr_ = lr;
+            }
+            bool h_swing = (lr == mhi_ac::ACVanesLR::Swing);
+
+            if (three_d || (v_swing && h_swing)) {
+              this->swing_mode = climate::CLIMATE_SWING_BOTH;
+            } else if (v_swing) {
+              this->swing_mode = climate::CLIMATE_SWING_VERTICAL;
+            } else if (h_swing) {
+              this->swing_mode = climate::CLIMATE_SWING_HORIZONTAL;
+            } else {
+              this->swing_mode = climate::CLIMATE_SWING_OFF;
+            }
+          } else {
+            this->swing_mode = v_swing ? climate::CLIMATE_SWING_VERTICAL : climate::CLIMATE_SWING_OFF;
           }
         }
 
@@ -546,14 +576,7 @@ protected:
           }
         }
 
-        if (call.has_custom_fan_mode()) {
-          const esphome::StringRef fan_mode = call.get_custom_fan_mode();
-          if(fan_mode == custom_fan_ultra_low) {
-            mhi_ac::spi_state.fan_set(mhi_ac::ACFan::speed_1);
-          } else {
-              ESP_LOGW(TAG, "Unsupported custom fan mode: %s", fan_mode.c_str());
-          }
-        } else if (call.get_fan_mode().has_value()) {
+        if (call.get_fan_mode().has_value()) {
           auto fan_mode = *call.get_fan_mode();
           switch(fan_mode) {
             case climate::CLIMATE_FAN_AUTO:
@@ -568,8 +591,45 @@ protected:
             case climate::CLIMATE_FAN_LOW:
               mhi_ac::spi_state.fan_set(mhi_ac::ACFan::speed_2);
               break;
+            case climate::CLIMATE_FAN_QUIET:
+              mhi_ac::spi_state.fan_set(mhi_ac::ACFan::speed_1);
+              break;
             default:
               ESP_LOGW(TAG, "Unrecognised fan mode received");
+          }
+        }
+
+       if (call.get_swing_mode().has_value()) {
+          if (this->ac_config_.use_long_frame) {
+            mhi_ac::spi_state.three_d_auto_set(false);
+          }
+          switch (*call.get_swing_mode()) {
+            case climate::CLIMATE_SWING_OFF:
+              mhi_ac::spi_state.vanes_updown_set(this->last_vanes_ud_);
+              if (this->ac_config_.use_long_frame) {
+                mhi_ac::spi_state.vanes_leftright_set(this->last_vanes_lr_);
+              }
+              break;
+            case climate::CLIMATE_SWING_VERTICAL:
+              mhi_ac::spi_state.vanes_updown_set(mhi_ac::ACVanesUD::Swing);
+              if (this->ac_config_.use_long_frame) {
+                mhi_ac::spi_state.vanes_leftright_set(this->last_vanes_lr_);
+              }
+              break;
+            case climate::CLIMATE_SWING_HORIZONTAL:
+              mhi_ac::spi_state.vanes_updown_set(this->last_vanes_ud_);
+              if (this->ac_config_.use_long_frame) {
+                mhi_ac::spi_state.vanes_leftright_set(mhi_ac::ACVanesLR::Swing);
+              }
+              break;
+            case climate::CLIMATE_SWING_BOTH:
+              mhi_ac::spi_state.vanes_updown_set(mhi_ac::ACVanesUD::Swing);
+              if (this->ac_config_.use_long_frame) {
+                mhi_ac::spi_state.vanes_leftright_set(mhi_ac::ACVanesLR::Swing);
+              }
+              break;
+            default:
+              break;
           }
         }
     }
@@ -585,8 +645,12 @@ protected:
         traits.set_visual_max_temperature(this->maximum_temperature_);
         traits.set_visual_temperature_step(this->temperature_step_);
         traits.set_visual_current_temperature_step(0.25);
-        traits.set_supported_fan_modes({ CLIMATE_FAN_LOW, CLIMATE_FAN_MEDIUM, CLIMATE_FAN_HIGH, CLIMATE_FAN_AUTO });
-        //traits.set_supported_swing_modes({ CLIMATE_SWING_VERTICAL });
+        traits.set_supported_fan_modes({ CLIMATE_FAN_QUIET, CLIMATE_FAN_LOW, CLIMATE_FAN_MEDIUM, CLIMATE_FAN_HIGH, CLIMATE_FAN_AUTO });
+        if (this->ac_config_.use_long_frame) {
+          traits.set_supported_swing_modes({ CLIMATE_SWING_OFF, CLIMATE_SWING_BOTH, CLIMATE_SWING_VERTICAL, CLIMATE_SWING_HORIZONTAL });
+        } else {
+          traits.set_supported_swing_modes({ CLIMATE_SWING_OFF, CLIMATE_SWING_VERTICAL });
+        }
         return traits;
     }
 
@@ -598,7 +662,8 @@ protected:
     // But not all: https://github.com/hberntsen/mhi-ac-ctrl-esp32-c3/issues/14#issue-2828862442, so you an override it
     // if needed in the esphome yaml
     const float temperature_step_ { 1.0f };
-    const char* custom_fan_ultra_low = "Ultra Low";
+    mhi_ac::ACVanesUD last_vanes_ud_ { mhi_ac::ACVanesUD::UpCenter };
+    mhi_ac::ACVanesLR last_vanes_lr_ { mhi_ac::ACVanesLR::Center };
 
     SUB_SENSOR(climate_current_temperature)
 
