@@ -1,0 +1,19 @@
+# This is the base configuration for the Universal Air Conditioning Controller
+# from TinyTronics: https://www.tinytronics.nl/en/development-boards/microcontroller-boards/with-wi-fi/universal-air-conditioning-controller-esp32-s3
+
+MhiAcCtrl:
+  mosi_pin: GPIO48
+  miso_pin: GPIO34
+  sclk_pin: GPIO21
+
+esp32:
+  board: esp32-s3-devkitc-1
+  # Run CPU at slower speed to save power
+  cpu_frequency: 80MHz
+  framework:
+    advanced:
+      flash_chip: generic
+
+status_led:
+  # Onboard led, off when all good
+  pin: GPIO14

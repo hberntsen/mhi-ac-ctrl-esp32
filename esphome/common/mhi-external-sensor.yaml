@@ -1,52 +1,20 @@
-# For all configuration options, see the example.yaml file. This file only
-# shows what you can do with an external Bluetooth temperature sensor.
+# This file shows what you can do with an external temperature sensor. We use a
+# Bluetooth sensor as source but any temperature sensor will do.
 #
 # Compared to some other projects, this project does not alter the external
 # sensor value. It passes the rounded value (0.25 degrees Celsius precision) to
 # the AC. That means all the trickery has to happen in the yaml file, which
 # this example will show.
-substitutions:
-  external_temperature_sensor_id: bthome_temperature
-
-esphome:
-  name: ac-example
-
-external_components:
-  - source: components
-# Or, directly refer to the Git repository
-#  - source: github://hberntsen/mhi-ac-ctrl-esp32@master
-
-esp32:
-  board: esp32-c3-devkitm-1
-  # Run CPU at slower speed to save power
-  cpu_frequency: 80MHz
-  framework:
-    type: esp-idf
-    # Add Bluetooth 5 support
-    sdkconfig_options:
-      CONFIG_BT_BLE_50_FEATURES_SUPPORTED: y
-
-esp32_ble_tracker:
-  scan_parameters:
-    active: false
-
-# We need bthome_mithermometer to read the temperature on this device itself as
-# external temperature sensor for the AC. For other devices you can use the
-# bluetooth_proxy.
-#bluetooth_proxy:
+defaults:
+  external_temperature_sensor_id: external_temperature_sensor
 
 MhiAcCtrl:
-  mosi_pin: GPIO7
-  miso_pin: GPIO2
-  sclk_pin: GPIO6
-  use_long_frame: true
   # Send the value of this temperature sensor to the AC (degrees Celsius)
   external_temperature_sensor: mhi_calculated_external_sensor
 
 climate:
   - platform: MhiAcCtrl
-    id: mhi_climate
-    name: MHI AC
+    id: !extend mhi_climate
     visual:
       temperature_step:
         # Upgrade to 0.5 degrees Celsius, we're adding support for this by
@@ -59,6 +27,7 @@ climate:
 
 sensor:
   - platform: MhiAcCtrl
+    id: !extend mhi_sensors
     # The current temperature in the climate component will use the filtered
     # value from this sensor.
     #
@@ -66,8 +35,6 @@ sensor:
     # climate temperature with external, when available.
     climate_current_temperature:
       # Only id, no name so it won't be sent to home assistant as separate sensor
-      id: climate_current_temperature
-      accuracy_decimals: 2
       filters:
         # Override the climate's temperature with our external sensor, if it is
         # available. Otherwise, our manipulated sensor value is shown on the
@@ -82,30 +49,8 @@ sensor:
         - heartbeat: 10s
         # The climate component will only send updates if the value is different
 
-    # The return_air_temperature sensor will show the external (or internal if
-    # the external sensor is unavailable) temperature value we have sent to the
-    # AC.
-    return_air_temperature:
-      name: Return air temperature
     # When the setpoint changes, also update the external sensor's value
     set_temperature:
-      name: Set temperature
-      id: mhi_set_temperature
-      on_value:
-        - then:
-            - lambda: id(mhi_calculated_external_sensor).update();
-
-  # Example: use this Bluetooth sensor as external temperature sensor
-  - platform: bthome_mithermometer
-    mac_address: "AA:BB:CC:DD:EE:FF"
-    temperature:
-      id: ${external_temperature_sensor_id}
-      name: "External Temperature Sensor"
-      filters:
-        # Stop using this sensor when it did not update in the last 10 minutes.
-        - timeout: 10min
-        # Filter out 0 degrees, some bug makes it sometimes send 0.
-        - filter_out: 0
       on_value:
         - then:
             - lambda: id(mhi_calculated_external_sensor).update();
@@ -194,10 +139,3 @@ number:
     on_value:
       - then:
           - lambda: id(mhi_calculated_external_sensor).update();
-
-switch:
-  - platform: MhiAcCtrl
-    active_mode:
-      name: Active mode
-      id: mhi_active_mode
-

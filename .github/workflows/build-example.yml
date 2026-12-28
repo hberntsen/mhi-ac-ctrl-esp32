@@ -18,9 +18,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Compile example
+      - name: Compile example-esp32-c3.yaml
         working-directory: esphome
-        run: esphome compile example.yaml
-      - name: Compile example external sensor
+        run: esphome compile example-esp32-c3.yaml
+      - name: Compile example example-esp32-c3-external-sensor.yaml
         working-directory: esphome
-        run: esphome compile example-external-sensor.yaml
+        run: esphome compile example-esp32-c3-external-sensor.yaml
+      - name: Compile example example-uac.yaml
+        working-directory: esphome
+        run: esphome compile example-uac.yaml

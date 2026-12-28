@@ -1,0 +1,13 @@
+# This is an exmple for the Universal Air Conditioning Controller from
+# TinyTronics: https://www.tinytronics.nl/en/development-boards/microcontroller-boards/with-wi-fi/universal-air-conditioning-controller-esp32-s3
+
+esphome:
+  name: ac-example
+
+packages:
+  - !include common/hw-uac.yaml
+  - !include common/mhi.yaml
+  - !include common/network.yaml
+  # Optional configuration for using an external temperature sensor
+  #- !include common/bthome-temperature-sensor.yaml
+  #- !include common/mhi-external-sensor.yaml

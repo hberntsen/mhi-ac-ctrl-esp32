@@ -27,6 +27,14 @@ Note that it is also possible to re-use custom PCBs designed for the ESP8266 wit
 
 ## Getting started
 
-The [ESPHome documentation](https://esphome.io/install/getting-started/) will help you getting started with an ESPHome setup that integrates with your Home Assistant, MQTT or whatever. Then you can merge the relevant parts of the [`example.yaml`](esphome/example.yaml) configuration file into your own. Once you got that going and want to use an external temperature sensor, have a look at [`example-external-sensor.yaml`](esphome/example-external-sensor.yaml) for extra settings to do so. The example shows a Bluetooth sensor but any ESPHome temperature sensor will do.
+This project is a custom component for ESPHome. Their [documentation](https://esphome.io/install/getting-started/) will help you getting started with an ESPHome setup that integrates with your Home Assistant, MQTT or whatever. We provide anexample configuration located in the `esphome` directory. Inspect these files and change them to your liking.
 
-In general, the latest version of ESPHome should work. See the [build workflow](.github/workflows/build-example.yml#L17) for the latest version of ESPHome that was tested.
+Overview of the files:
+* `example-esp32-c3.yaml`, `example-uac.yaml`, ... ESPHome yaml files that are the entry point and include files from common.
+* `common/hw-*.yaml`: These files contain hardware configuration, such as pins and ESPHome board configuration.
+* `common/mhi.yaml`: ESPHome hardware agnostic configuration for this custom component. This shows all the sensors etc this custom component provides.
+* `common/mhi-external-sensor.yaml`: Example configuration that extends `mhi.yaml` to send external temperature sensor values to the AC unit.
+* `common/bthome-temperature-sensor.yaml`: Example configuration to read an external BTHome sensor in ESPHome.
+* `common/network.yaml`: Example configuration for WiFi, OTA upgrades etc.
+
+In general, using the latest version of ESPHome should work. See the [build workflow](.github/workflows/build-example.yml#L17) for the latest version of ESPHome that was tested.

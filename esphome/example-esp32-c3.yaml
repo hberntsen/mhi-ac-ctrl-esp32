@@ -1,0 +1,12 @@
+# This is an exmple for the ESP32-C3 KiCad design in this repository
+
+esphome:
+  name: ac-example
+
+packages:
+  - !include common/hw-esp32-c3.yaml
+  - !include common/mhi.yaml
+  - !include common/network.yaml
+  # Optional configuration for using an external temperature sensor
+  #- !include common/bthome-temperature-sensor.yaml
+  #- !include common/mhi-external-sensor.yaml
