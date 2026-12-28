@@ -216,6 +216,9 @@ switch:
     # In case your network dies, Home Assistant crashes et cetera your AC will
     # turn itself off and you can use the remote for your timers until
     # everything is up and running again.
+    #
+    # Alternatively, add restore_mode: ALWAYS_ON to this switch if you simply
+    # always want active mode to be on.
     active_mode:
       name: Active mode
       id: mhi_active_mode
