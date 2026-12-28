@@ -9,7 +9,7 @@
 
 #include "MHI-AC-Ctrl-internal.h"
 
-#define OPERATION_DATA_REQUEST_TIMEOUT_CYCLES 100
+#define OPERATION_DATA_REQUEST_TIMEOUT_CYCLES 50
 
 #define DEFINE_OPERATION_DATA_CLASS(ClassName, MISO_DB6, MISO_DB9, Tinternal, Texternal, MatchExpr, UpdateExpr, GetExpr) \
   class ClassName final : public OperationDataHelper<MISO_DB6, MISO_DB9, Tinternal, Texternal> { \
@@ -142,7 +142,7 @@ namespace operation_data {
     (mosi_frame[DB10] << 8 | mosi_frame[DB11]) & 0x0fff,
     (this->last_value >> 8) * 25.6f + 0.1f * (this->last_value & 0xff))
 
-  DEFINE_OPERATION_DATA_CLASS(DischargePipeTemperature, 0x40, 0x85, uint8_t, float,
+  DEFINE_OPERATION_DATA_CLASS(OutdoorDischargePipeTemperature, 0x40, 0x85, uint8_t, float,
     mosi_frame[DB9] == 0x85 && (mosi_frame[DB6] & 0x80) == 0 && (mosi_frame[DB10] & 0x30) == 0x10,
     mosi_frame[DB11],
     this->last_value < 0x12 ? 30 : this->last_value / 2.f + 32.f) // We cannot express <=30 in a float, so clamp to 30
@@ -152,8 +152,8 @@ namespace operation_data {
     mosi_frame[DB11],
     ((int)this->last_value * 14) / 51.0f)
 
-  DEFINE_OPERATION_DATA_CLASS(CompressorDischargePipeSuperHeatTemperature, 0x40, 0xb1, uint8_t, uint8_t,
-    mosi_frame[DB9] == 0xb1 && (mosi_frame[DB6] & 0x80) == 0 && (mosi_frame[DB10] & 0x30) == 0x10,
+  DEFINE_OPERATION_DATA_CLASS(OutdoorDischargePipeSuperHeatTemperature, 0x40, 0xb1, uint8_t, uint8_t,
+    mosi_frame[DB9] == 0xb1,
     mosi_frame[DB11],
     this->last_value) // Formula not known
 
@@ -169,7 +169,7 @@ namespace operation_data {
 
   DEFINE_OPERATION_DATA_CLASS(Defrosting, 0x40, 0x0c, uint8_t, bool,
     mosi_frame[DB9] == 0x0c && (mosi_frame[DB6] & 0x80) == 0 && (mosi_frame[DB10] & 0x30) == 0x10,
-    mosi_frame[DB10] & 0b1,
+    mosi_frame[DB10] & 0x01,
     this->last_value)
 
   DEFINE_OPERATION_DATA_CLASS(CompressorTotalRunHours, 0x40, 0x1e, uint8_t, uint16_t,
@@ -192,6 +192,15 @@ namespace operation_data {
     mosi_frame[DB11] & 0x20,
     this->last_value)
 
+  DEFINE_OPERATION_DATA_CLASS(LastErrorCode, 0xc0, 0x45, uint8_t, uint8_t,
+    mosi_frame[DB9] == 0x45 && (mosi_frame[DB6] & 0x80) != 0 && mosi_frame[DB10] == 0x11,
+    mosi_frame[DB11],
+    this->last_value)
+
+  DEFINE_OPERATION_DATA_CLASS(LastErrorFreezeFrameLength, 0xc0, 0x45, uint8_t, uint8_t,
+    mosi_frame[DB9] == 0x45 && (mosi_frame[DB6] & 0x80) != 0 && mosi_frame[DB10] == 0x12,
+    mosi_frame[DB11] + 4,
+    this->last_value)
 
   class State {
   public:
@@ -200,7 +209,7 @@ namespace operation_data {
       xSemaphoreGive(this->value_semaphore_handle_);
     }
 
-    std::array<OperationData*, 23> get_all() {
+    std::array<OperationData*, 24> get_all() {
       // Not all OperationData is equally fast to retrieve. Interleave slow and instant ones, might help?
       return {
         &this->current_, // instant
@@ -223,15 +232,16 @@ namespace operation_data {
         &this->compressor_frequency_, //instant
         &this->current_, // Listed more so we can request it more often for higher update freqency
         &this->defrosting_, /// 17 times no match on single, 15 on split
-        &this->discharge_pipe_temperature_, // instant
-        &this->compressor_discharge_pipe_super_heat_temperature_, // 18 times no match
+        &this->outdoor_discharge_pipe_temperature_, // instant
+        &this->outdoor_discharge_pipe_super_heat_temperature_, // 18 times no match
         &this->outdoor_expansion_valve_pulse_rate_, // 39 times no match
         &this->energy_used_, // instant
-        &this->silent_operation_
+        &this->silent_operation_, 
+        &this->last_error_number_
       };
     }
 
-    std::array<OperationData*, 20> get_all_unique() {
+    std::array<OperationData*, 22> get_all_unique() {
       return {
         &this->current_,
         &this->set_temperature_,
@@ -248,11 +258,13 @@ namespace operation_data {
         &this->outdoor_heat_exchanger_temperature_1_,
         &this->compressor_frequency_,
         &this->defrosting_,
-        &this->discharge_pipe_temperature_,
-        &this->compressor_discharge_pipe_super_heat_temperature_,
+        &this->outdoor_discharge_pipe_temperature_,
+        &this->outdoor_discharge_pipe_super_heat_temperature_,
         &this->outdoor_expansion_valve_pulse_rate_,
         &this->energy_used_,
-        &this->silent_operation_
+        &this->silent_operation_,
+        &this->last_error_number_,
+        &this->last_error_freeze_frame_length_,
       };
     }
 
@@ -268,30 +280,35 @@ namespace operation_data {
     void on_miso(std::span<uint8_t, DB10> miso_frame) {
       auto all = this->get_all();
 
-      this->request_cycles++;
-      if(this->request_cycles >= OPERATION_DATA_REQUEST_TIMEOUT_CYCLES) {
-        this->request_next = true;
-        this->timeouts++;
-        ESP_LOGI("MHI-AC-CTRL-Operation-Data", "Timeout when requesting Operation Data %s", all[this->cycle_index]->name());
+      if(!this->request_next) {
+        this->request_cycles++;
+        if(this->request_cycles >= OPERATION_DATA_REQUEST_TIMEOUT_CYCLES) {
+          this->request_next = true;
+          this->timeouts++;
+          ESP_LOGI("MHI-AC-CTRL-Operation-Data", "Timeout when requesting Operation Data %s",
+                   this->current_requested_ ? this->current_requested_->name() : "unknown");
+        }
       }
 
       if(this->request_next) {
         if(miso_frame[DB6] != 0x00 || miso_frame[DB9] != 0x00) {
           ESP_LOGD("MHI-AC-CTRL-Operation-Data", "DB6 or 9 is already set, skipping operation data request");
         } else {
+          this->current_requested_ = nullptr;
           // Jump to the next enabled index after the current one
           for(unsigned i = 0; i < all.size(); i++) {
             auto all_index = (i + this->cycle_index + 1) % all.size();
             auto x = all[all_index];
-            if(x->enabled) {
+            if (x->enabled) {
               x->request(miso_frame);
+              this->current_requested_ = x;
               this->cycle_index = all_index;
               this->request_cycles = 0;
+              this->request_next = false;
               ESP_LOGD("MHI-AC-CTRL-Operation-Data", "Requested %s", x->name());
               break;
             }
           }
-          this->request_next = false;
         }
       }
     }
@@ -307,19 +324,21 @@ namespace operation_data {
           ESP_LOGD("MHI-AC-CTRL-Operation-Data", "Got: %s", x->name());
           x->update(mosi_frame);
           match_found = true;
-          // Assumes we received the thing we requested an only one thing per request
-          this->request_next = true;
+          
+          // Only advance to the next sensor when the one we actually requested replies
+          if (x == this->current_requested_) {
+            this->request_next = true;
+          }
           break;
         }
       }
 
       if(!match_found) {
-        if(mosi_frame[DB9] == 0x45 && (mosi_frame[DB6] & 0x80) != 0 && mosi_frame[DB10] == 0x11) {
-          ESP_LOGW("MHI-AC-CTRL-Operation-Data", "Last error number: %u", mosi_frame[DB11]);
-        } else if(mosi_frame[DB9] == 0x45 && (mosi_frame[DB6] & 0x80) != 0 && mosi_frame[DB10] == 0x12) {
-          ESP_LOGW("MHI-AC-CTRL-Operation-Data", "Count of following error operation data: %u", mosi_frame[DB11] + 4);
+        if ((mosi_frame[DB6] & 0x08) != 0) { 
+          // ignore this data (triggered by requesting 'last_error_number')
+          // since currently not easily compatible with this implementation architecture
         } else if (mosi_frame[DB9] != 0xff) {
-          ESP_LOGW("MHI-AC-CTRL-Operation-Data", "Error: Unknown opdata: %02x %02x %02x", mosi_frame[DB9], mosi_frame[DB6], mosi_frame[DB10]);
+          ESP_LOGW("MHI-AC-CTRL-Operation-Data", "Error: Unknown opdata: DB6 %02x DB9 %02x DB10 %02x DB11 %02x", mosi_frame[DB6], mosi_frame[DB9], mosi_frame[DB10], mosi_frame[DB11]);
         } else {
           ESP_LOGD("MHI-AC-CTRL-Operation-Data", "Got: nothing");
         }
@@ -338,9 +357,9 @@ namespace operation_data {
     OutdoorAirTemperature outdoor_air_temperature_;
     OutdoorHeatExchangerTemperature1 outdoor_heat_exchanger_temperature_1_;
     CompressorFrequency compressor_frequency_;
-    DischargePipeTemperature discharge_pipe_temperature_;
+    OutdoorDischargePipeTemperature outdoor_discharge_pipe_temperature_;
     Current current_;
-    CompressorDischargePipeSuperHeatTemperature compressor_discharge_pipe_super_heat_temperature_;
+    OutdoorDischargePipeSuperHeatTemperature outdoor_discharge_pipe_super_heat_temperature_;
     CompressorProtectionStateNumber compressor_protection_state_number_;
     OutdoorFanSpeed outdoor_fan_speed_;
     Defrosting defrosting_;
@@ -348,12 +367,16 @@ namespace operation_data {
     OutdoorExpansionValvePulseRate outdoor_expansion_valve_pulse_rate_;
     EnergyUsed energy_used_;
     SilentOperation silent_operation_;
+    LastErrorCode last_error_number_;
+    LastErrorFreezeFrameLength last_error_freeze_frame_length_;
 
     uint32_t timeouts = 0;
 
   protected:
     /// The index of the current operation data we requested
     unsigned cycle_index = 0;
+    /// Pointer to the currently active operation data request
+    OperationData* current_requested_ = nullptr;
     /// Whether to go to the next operation data in the next on_miso
     bool request_next = true;
     /// How many on_miso cycles we are busy with a request

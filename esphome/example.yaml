@@ -168,8 +168,8 @@ sensor:
 
     outdoor_air_temperature:
       name: Outdoor air temperature
-    discharge_pipe_temperature:
-      name: Discharge pipe temperature
+    outdoor_discharge_pipe_temperature:
+      name: Outdoor discharge pipe temperature
 
     compressor_protection_state_number:
       name: Compressor protection state number
@@ -195,8 +195,8 @@ sensor:
     # Formula for converting to Celsius not known for the following sensors:
     outdoor_heat_exchanger_temperature_1:
       name: Outdoor heat exchanger temperature 1
-    compressor_discharge_pipe_super_heat_temperature:
-      name: Discharge pipe super heat temperature
+    outdoor_discharge_pipe_super_heat_temperature:
+      name: Outdoor discharge pipe super heat temperature
 
 binary_sensor:
   - platform: MhiAcCtrl

@@ -250,8 +250,6 @@ public:
 
     void setup() override
     {
-        this->set_supported_custom_fan_modes({ custom_fan_ultra_low });
-
         if(this->operation_data_visible_timeouts_sensor_) {
           this->operation_data_visible_timeouts_sensor_->publish_state(0);
         }
@@ -268,14 +266,16 @@ public:
         opdatas->outdoor_air_temperature_.enabled = this->outdoor_air_temperature_sensor_;
         opdatas->outdoor_heat_exchanger_temperature_1_.enabled = this->outdoor_heat_exchanger_temperature_1_sensor_;
         opdatas->compressor_frequency_.enabled = this->compressor_frequency_sensor_;
-        opdatas->discharge_pipe_temperature_.enabled = this->discharge_pipe_temperature_sensor_;
+        opdatas->outdoor_discharge_pipe_temperature_.enabled = this->outdoor_discharge_pipe_temperature_sensor_;
         opdatas->current_.enabled = this->current_sensor_ || this->integrated_total_energy_sensor_ || this->power_sensor_;
-        opdatas->compressor_discharge_pipe_super_heat_temperature_.enabled = this->compressor_discharge_pipe_super_heat_temperature_sensor_;
+        opdatas->outdoor_discharge_pipe_super_heat_temperature_.enabled = this->outdoor_discharge_pipe_super_heat_temperature_sensor_;
         opdatas->compressor_protection_state_number_.enabled = this->compressor_protection_state_number_sensor_;
         opdatas->outdoor_fan_speed_.enabled = this->outdoor_fan_speed_sensor_;
         opdatas->compressor_total_run_hours_.enabled = this->compressor_total_run_hours_sensor_;
         opdatas->outdoor_expansion_valve_pulse_rate_.enabled = this->outdoor_expansion_valve_pulse_rate_sensor_;
         opdatas->energy_used_.enabled = this->energy_used_sensor_;
+        opdatas->last_error_number_.enabled = this->last_error_number_sensor_;
+        opdatas->last_error_freeze_frame_length_.enabled = this->last_error_freeze_frame_length_sensor_;
 #ifdef USE_BINARY_SENSOR
         opdatas->defrosting_.enabled = this->defrosting_binary_sensor_;
 #endif
@@ -383,7 +383,7 @@ public:
           publish_self_state = true;
           switch(mhi_ac::spi_state.fan_get()) {
             case mhi_ac::ACFan::speed_1:
-              this->set_custom_fan_mode_(custom_fan_ultra_low);
+              this->set_fan_mode_(climate::CLIMATE_FAN_QUIET);
               break;
             case mhi_ac::ACFan::speed_2:
               this->set_fan_mode_(climate::CLIMATE_FAN_LOW);
@@ -399,6 +399,38 @@ public:
               break;
             default:
                 break;
+          }
+        }
+
+        if(mhi_ac::spi_state.vanes_updown_changed()
+            || (this->ac_config_.use_long_frame && (mhi_ac::spi_state.vanes_leftright_changed() || mhi_ac::spi_state.three_d_auto_changed()))
+            || first_time) {
+          publish_self_state = true;
+          auto ud = mhi_ac::spi_state.vanes_updown_get();
+          if (ud != mhi_ac::ACVanesUD::Swing && ud != mhi_ac::ACVanesUD::SeeIRRemote) {
+            this->last_vanes_ud_ = ud;
+          }
+          bool v_swing = (ud == mhi_ac::ACVanesUD::Swing);
+
+          if (this->ac_config_.use_long_frame) {
+            auto lr = mhi_ac::spi_state.vanes_leftright_get();
+            bool three_d = mhi_ac::spi_state.three_d_auto_get();
+            if (lr != mhi_ac::ACVanesLR::Swing) {
+              this->last_vanes_lr_ = lr;
+            }
+            bool h_swing = (lr == mhi_ac::ACVanesLR::Swing);
+
+            if (three_d || (v_swing && h_swing)) {
+              this->swing_mode = climate::CLIMATE_SWING_BOTH;
+            } else if (v_swing) {
+              this->swing_mode = climate::CLIMATE_SWING_VERTICAL;
+            } else if (h_swing) {
+              this->swing_mode = climate::CLIMATE_SWING_HORIZONTAL;
+            } else {
+              this->swing_mode = climate::CLIMATE_SWING_OFF;
+            }
+          } else {
+            this->swing_mode = v_swing ? climate::CLIMATE_SWING_VERTICAL : climate::CLIMATE_SWING_OFF;
           }
         }
 
@@ -419,6 +451,12 @@ public:
         if(this->mode != climate::CLIMATE_MODE_HEAT && this->target_temperature < 18) {
             mhi_ac::spi_state.target_temperature_set(18);
             this->target_temperature = 18;
+        }
+
+        if (error_code_number_sensor_) {
+          if (mhi_ac::spi_state.error_code_number_changed() || std::isnan(error_code_number_sensor_->get_raw_state())) {
+            error_code_number_sensor_->publish_state(mhi_ac::spi_state.error_code_number_get());
+          }
         }
 
         if(publish_self_state) {
@@ -491,14 +529,16 @@ protected:
       update_sensor(this->outdoor_air_temperature_sensor_, &opdatas->outdoor_air_temperature_);
       update_sensor(this->outdoor_heat_exchanger_temperature_1_sensor_, &opdatas->outdoor_heat_exchanger_temperature_1_);
       update_sensor(this->compressor_frequency_sensor_, &opdatas->compressor_frequency_);
-      update_sensor(this->discharge_pipe_temperature_sensor_, &opdatas->discharge_pipe_temperature_);
+      update_sensor(this->outdoor_discharge_pipe_temperature_sensor_, &opdatas->outdoor_discharge_pipe_temperature_);
       update_sensor(this->current_sensor_, &opdatas->current_);
-      update_sensor(this->compressor_discharge_pipe_super_heat_temperature_sensor_, &opdatas->compressor_discharge_pipe_super_heat_temperature_);
+      update_sensor(this->outdoor_discharge_pipe_super_heat_temperature_sensor_, &opdatas->outdoor_discharge_pipe_super_heat_temperature_);
       update_sensor(this->compressor_protection_state_number_sensor_, &opdatas->compressor_protection_state_number_);
       update_sensor(this->outdoor_fan_speed_sensor_, &opdatas->outdoor_fan_speed_);
       update_sensor(this->compressor_total_run_hours_sensor_, &opdatas->compressor_total_run_hours_);
       update_sensor(this->outdoor_expansion_valve_pulse_rate_sensor_, &opdatas->outdoor_expansion_valve_pulse_rate_);
       update_sensor(this->energy_used_sensor_, &opdatas->energy_used_);
+      update_sensor(this->last_error_number_sensor_, &opdatas->last_error_number_);
+      update_sensor(this->last_error_freeze_frame_length_sensor_, &opdatas->last_error_freeze_frame_length_);
 #ifdef USE_BINARY_SENSOR
       update_binary(this->defrosting_binary_sensor_, &opdatas->defrosting_);
 #endif
@@ -546,14 +586,7 @@ protected:
           }
         }
 
-        if (call.has_custom_fan_mode()) {
-          const esphome::StringRef fan_mode = call.get_custom_fan_mode();
-          if(fan_mode == custom_fan_ultra_low) {
-            mhi_ac::spi_state.fan_set(mhi_ac::ACFan::speed_1);
-          } else {
-              ESP_LOGW(TAG, "Unsupported custom fan mode: %s", fan_mode.c_str());
-          }
-        } else if (call.get_fan_mode().has_value()) {
+        if (call.get_fan_mode().has_value()) {
           auto fan_mode = *call.get_fan_mode();
           switch(fan_mode) {
             case climate::CLIMATE_FAN_AUTO:
@@ -568,8 +601,45 @@ protected:
             case climate::CLIMATE_FAN_LOW:
               mhi_ac::spi_state.fan_set(mhi_ac::ACFan::speed_2);
               break;
+            case climate::CLIMATE_FAN_QUIET:
+              mhi_ac::spi_state.fan_set(mhi_ac::ACFan::speed_1);
+              break;
             default:
               ESP_LOGW(TAG, "Unrecognised fan mode received");
+          }
+        }
+
+        if (call.get_swing_mode().has_value()) {
+          if (this->ac_config_.use_long_frame) {
+            mhi_ac::spi_state.three_d_auto_set(false);
+          }
+          switch (*call.get_swing_mode()) {
+            case climate::CLIMATE_SWING_OFF:
+              mhi_ac::spi_state.vanes_updown_set(this->last_vanes_ud_);
+              if (this->ac_config_.use_long_frame) {
+                mhi_ac::spi_state.vanes_leftright_set(this->last_vanes_lr_);
+              }
+              break;
+            case climate::CLIMATE_SWING_VERTICAL:
+              mhi_ac::spi_state.vanes_updown_set(mhi_ac::ACVanesUD::Swing);
+              if (this->ac_config_.use_long_frame) {
+                mhi_ac::spi_state.vanes_leftright_set(this->last_vanes_lr_);
+              }
+              break;
+            case climate::CLIMATE_SWING_HORIZONTAL:
+              mhi_ac::spi_state.vanes_updown_set(this->last_vanes_ud_);
+              if (this->ac_config_.use_long_frame) {
+                mhi_ac::spi_state.vanes_leftright_set(mhi_ac::ACVanesLR::Swing);
+              }
+              break;
+            case climate::CLIMATE_SWING_BOTH:
+              mhi_ac::spi_state.vanes_updown_set(mhi_ac::ACVanesUD::Swing);
+              if (this->ac_config_.use_long_frame) {
+                mhi_ac::spi_state.vanes_leftright_set(mhi_ac::ACVanesLR::Swing);
+              }
+              break;
+            default:
+              break;
           }
         }
     }
@@ -585,8 +655,12 @@ protected:
         traits.set_visual_max_temperature(this->maximum_temperature_);
         traits.set_visual_temperature_step(this->temperature_step_);
         traits.set_visual_current_temperature_step(0.25);
-        traits.set_supported_fan_modes({ CLIMATE_FAN_LOW, CLIMATE_FAN_MEDIUM, CLIMATE_FAN_HIGH, CLIMATE_FAN_AUTO });
-        //traits.set_supported_swing_modes({ CLIMATE_SWING_VERTICAL });
+        traits.set_supported_fan_modes({ CLIMATE_FAN_QUIET, CLIMATE_FAN_LOW, CLIMATE_FAN_MEDIUM, CLIMATE_FAN_HIGH, CLIMATE_FAN_AUTO });
+        if (this->ac_config_.use_long_frame) {
+          traits.set_supported_swing_modes({ CLIMATE_SWING_OFF, CLIMATE_SWING_BOTH, CLIMATE_SWING_VERTICAL, CLIMATE_SWING_HORIZONTAL });
+        } else {
+          traits.set_supported_swing_modes({ CLIMATE_SWING_OFF, CLIMATE_SWING_VERTICAL });
+        }
         return traits;
     }
 
@@ -598,7 +672,8 @@ protected:
     // But not all: https://github.com/hberntsen/mhi-ac-ctrl-esp32-c3/issues/14#issue-2828862442, so you an override it
     // if needed in the esphome yaml
     const float temperature_step_ { 1.0f };
-    const char* custom_fan_ultra_low = "Ultra Low";
+    mhi_ac::ACVanesUD last_vanes_ud_ { mhi_ac::ACVanesUD::UpCenter };
+    mhi_ac::ACVanesLR last_vanes_lr_ { mhi_ac::ACVanesLR::Center };
 
     SUB_SENSOR(climate_current_temperature)
 
@@ -614,14 +689,17 @@ protected:
     SUB_SENSOR(outdoor_air_temperature)
     SUB_SENSOR(outdoor_heat_exchanger_temperature_1)
     SUB_SENSOR(compressor_frequency)
-    SUB_SENSOR(discharge_pipe_temperature)
+    SUB_SENSOR(outdoor_discharge_pipe_temperature)
     SUB_SENSOR(current)
-    SUB_SENSOR(compressor_discharge_pipe_super_heat_temperature)
+    SUB_SENSOR(outdoor_discharge_pipe_super_heat_temperature)
     SUB_SENSOR(compressor_protection_state_number)
     SUB_SENSOR(outdoor_fan_speed)
     SUB_SENSOR(compressor_total_run_hours)
     SUB_SENSOR(outdoor_expansion_valve_pulse_rate)
     SUB_SENSOR(energy_used)
+    SUB_SENSOR(last_error_number)
+    SUB_SENSOR(last_error_freeze_frame_length)
+    SUB_SENSOR(error_code_number)
 #ifdef USE_BINARY_SENSOR
     SUB_BINARY_SENSOR(defrosting)
 #endif
