@@ -6,8 +6,6 @@
 # the AC. That means all the trickery has to happen in the yaml file, which
 # this example will show.
 substitutions:
-  # Unique device ID in HA
-  device_id: "ac_example"
   # Unique device name in HA (sensor names will be prefixed by this name)
   device_name: "AC Example"
   external_temperature_sensor_id: bthome_temperature
@@ -45,11 +43,11 @@ MhiAcCtrl:
   sclk_pin: GPIO6
   use_long_frame: true
   # Send the value of this temperature sensor to the AC (degrees Celsius)
-  external_temperature_sensor: ${device_id}_calculated_external_sensor
+  external_temperature_sensor: mhi_calculated_external_sensor
 
 climate:
   - platform: MhiAcCtrl
-    id: ${device_id}
+    id: mhi_climate
     name: "${device_name}"
     visual:
       temperature_step:
@@ -59,7 +57,7 @@ climate:
         current_temperature: 0.25
     on_control:
       - then:
-          - lambda: id(${device_id}_calculated_external_sensor).update();
+          - lambda: id(mhi_calculated_external_sensor).update();
 
 sensor:
   - platform: MhiAcCtrl
@@ -94,10 +92,10 @@ sensor:
     # When the setpoint changes, also update the external sensor's value
     set_temperature:
       name: Set temperature
-      id: ${device_id}_set_temperature
+      id: mhi_set_temperature
       on_value:
         - then:
-            - lambda: id(${device_id}_calculated_external_sensor).update();
+            - lambda: id(mhi_calculated_external_sensor).update();
 
   # Example: use this Bluetooth sensor as external temperature sensor
   - platform: bthome_mithermometer
@@ -112,16 +110,16 @@ sensor:
         - filter_out: 0
       on_value:
         - then:
-            - lambda: id(${device_id}_calculated_external_sensor).update();
+            - lambda: id(mhi_calculated_external_sensor).update();
 
   - platform: template
     name: Calculated external sensor
-    id: ${device_id}_calculated_external_sensor
+    id: mhi_calculated_external_sensor
     unit_of_measurement: "°C"
     entity_category: diagnostic
     lambda: |-
       float Troom = id(${external_temperature_sensor_id}).state;
-      float Tset = id(${device_id}).target_temperature;
+      float Tset = id(mhi_climate).target_temperature;
 
       // Use the internal sensor when the external one is not available, or we have no set point
       if (isnan(Troom) || isnan(Tset)) {
@@ -129,7 +127,7 @@ sensor:
       }
 
       float TsetInternal = max(18.f, Tset);
-      float TsetReported = id(${device_id}_set_temperature).state;
+      float TsetReported = id(mhi_set_temperature).state;
 
       // The AC internally won't go lower than 18, support lower temperatures through
       // increasing the external temperature
@@ -153,11 +151,11 @@ sensor:
       you need to test with this. You can safely remove this block and the
       slider if you don't want to use this.
       */
-      float TmaxDelta = id(${device_id}_max_temperature_delta).state;
-      if (id(${device_id}).mode == climate::CLIMATE_MODE_HEAT) {
+      float TmaxDelta = id(mhi_max_temperature_delta).state;
+      if (id(mhi_climate).mode == climate::CLIMATE_MODE_HEAT) {
         // Heating: clamp downward only (don't suppress a hot room reading)
         Troom = max(Troom, TsetReported - TmaxDelta);
-      } else if (id(${device_id}).mode == climate::CLIMATE_MODE_COOL) {
+      } else if (id(mhi_climate).mode == climate::CLIMATE_MODE_COOL) {
         // Cooling: clamp upward only (don't suppress a cold room reading)
         Troom = min(Troom, TsetReported + TmaxDelta);
       }
@@ -188,7 +186,7 @@ number:
   # If you don't want this slider, remove this part from the config and the 
   # code block in the calculated_external_sensor that reads it.
   - platform: template
-    id: ${device_id}_max_temperature_delta
+    id: mhi_max_temperature_delta
     name: Max temperature delta
     min_value: 0
     max_value: 10
@@ -197,11 +195,11 @@ number:
     optimistic: true
     on_value:
       - then:
-          - lambda: id(${device_id}_calculated_external_sensor).update();
+          - lambda: id(mhi_calculated_external_sensor).update();
 
 switch:
   - platform: MhiAcCtrl
     active_mode:
       name: Active mode
-      id: ${device_id}_active_mode
+      id: mhi_active_mode
 

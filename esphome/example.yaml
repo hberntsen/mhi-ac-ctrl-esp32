@@ -1,6 +1,4 @@
 substitutions:
-  # Unique device ID in HA
-  device_id: "ac_example"
   # Unique device name in HA (sensor names will be prefixed by this name)
   device_name: "AC Example"
 
@@ -36,7 +34,6 @@ MhiAcCtrl:
 
 climate:
   - platform: MhiAcCtrl
-    id: ${device_id}
     name: "${device_name}"
     # For AC units that support .5 degree steps of the target temperature.
     # Not sure? Try it and check whether the set_temperature sensor responds in 0.5 steps as well.
@@ -49,12 +46,10 @@ select:
   - platform: MhiAcCtrl
     vanes_ud:
       name: Vanes Up Down
-      id: ${device_id}_vanes_ud
     # The 3D auto setting and vanes_lr only work when use_long_frame is set to
     # true
     vanes_lr:
       name: Vanes Left Right
-      id: ${device_id}_vanes_lr
 
 sensor:
   - platform: MhiAcCtrl
@@ -227,7 +222,7 @@ switch:
     # everything is up and running again.
     active_mode:
       name: Active mode
-      id: ${device_id}_active_mode
+      id: mhi_active_mode
     # Outdoor unit Silent Mode, distinct from the indoor fan speed
     #
     # The IR remote and this WiFi module sometimes overrule each other. See
@@ -246,7 +241,7 @@ api:
             # connection, somehow the `esphome logs` command also counts as a
             # state subscription.
             state_subscription_only: true
-    - switch.turn_on: ${device_id}_active_mode
+    - switch.turn_on: mhi_active_mode
     - script.stop: turn_off_delayed
 
   on_client_disconnected:
@@ -263,7 +258,7 @@ script:
               api.connected:
                 state_subscription_only: true
           then:
-            - switch.turn_off: ${device_id}_active_mode
+            - switch.turn_off: mhi_active_mode
 
 
 status_led:
