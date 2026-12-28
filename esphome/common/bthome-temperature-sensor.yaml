@@ -1,7 +1,7 @@
 # Example for a BTHome external temperature sensor
 defaults:
   mac_address: "AA:BB:CC:DD:EE:FF"
-  bindkey:
+  bindkey: '00000000000000000000000000000000'
   name: Bluetooth temperature
 
 esp32_ble_tracker:
