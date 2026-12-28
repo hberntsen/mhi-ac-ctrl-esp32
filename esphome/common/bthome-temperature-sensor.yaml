@@ -1,0 +1,25 @@
+# Example for a BTHome external temperature sensor
+defaults:
+  mac_address: "AA:BB:CC:DD:EE:FF"
+  bindkey:
+  name: Bluetooth temperature
+
+esp32_ble_tracker:
+  scan_parameters:
+    active: false
+
+sensor:
+  - platform: bthome_mithermometer
+    mac_address: ${mac_address}
+    bindkey: ${bindkey}
+    temperature:
+      id: external_temperature_sensor
+      name: ${name}
+      filters:
+        # Stop using this sensor when it did not update in the last 10 minutes.
+        - timeout: 10min
+        # Filter out 0 degrees, some bug makes it sometimes send 0.
+        - filter_out: 0
+      on_value:
+        - then:
+            - lambda: id(mhi_calculated_external_sensor).update();
