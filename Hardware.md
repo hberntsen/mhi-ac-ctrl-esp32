@@ -57,3 +57,33 @@ The following photos show the assembled PCB
 <img src="images/Assembled-Board-top1.jpg" width=300/>
 <img src="images/before-mount.jpg" width=300/>
 <img src="images/Board-plugged.jpg" width=300/>
+
+### DIY XIAO ESP32-C5 board
+
+#### Schematic
+![schematic](images/MHI-AC-CTRL-C5/schematic_XIAO_ESP32_C5_carrier.png)
+
+#### PCB (KiCad)
+<img src="images/MHI-AC-CTRL-C5/layout_XIAO_ESP32_C5_carrier.png" width=450/>
+<img src="images/MHI-AC-CTRL-C5/pcb_3d_model_frontside.png" width=450/>
+<img src="images/MHI-AC-CTRL-C5/pcb_3d_model_backside.png" width=450/>
+
+You find the KiCad schematic and the layout in the [kicad folder](kicad/MHI-AC-CTRL-C5). I used this KiCad project for the PCB order at [Aisler](https://aisler.net).
+
+
+| Part | Value | Footprint | Qty | Comment |
+| :--- | :--- | :--- | :--- | :--- |
+| **C1, C2, C5-C10** | 100n | C_0805_2012Metric_Pad1.18x1.45mm_HandSolder | 8 | Decoupling/Bypass Capacitors |
+| **C3** | 47uF | C_1206_3216Metric_Pad1.33x1.80mm_HandSolder | 1 | Bulk Filter Capacitor for U2 |
+| **C4, C11** | 10uF | C_1206_3216Metric_Pad1.33x1.80mm_HandSolder | 2 | Power Rail Filtering |
+| **D1** | SMBJ36A | DIOM5436X261N | 1 | TVS Protection Diode |
+| **J1** | S5B-XH-A | JST_XH_S5B-XH-A_1x05_P2.50mm_Horizontal | 1 | Main External Connector |
+| **L1** | IHLP2020BZER4R7M01 | INDPM5552X200N | 1 | Power Inductor |
+| **Q1, Q2, Q3** | BSS138 | SOT-23 | 3 | N-Channel MOSFETs |
+| **R1, R2, R3, R4, R5, R6** | 10k | R_0805_2012Metric_Pad1.20x1.40mm_HandSolder | 6 | Pull-up Resistors |
+| **R7** | 4.7k | R_0805_2012Metric_Pad1.20x1.40mm_HandSolder | 1 | Pull-up Resistor |
+| **U1** | XIAO-ESP32-C5-SMD | XIAO-ESP32-C5-SMD | 1 | Microcontroller |
+| **U2** | TSR1-2450E | Converter_DCDC_TRACO_TSR1-xxxxE_THT | 1 | DC-DC Converter |
+| **U3** | DS18S20 | FanPinHeader_1x03_P2.54mm_Vertical | 1 | Temperature Sensor (via Header) |
+
+The level shifter is required to convert the 5V signals from/to 3v3 the ESP uses (and vice-versa). Skipping it could damage the ESP and might be too low for the AC. Note that the AC does not provide the SPI chip select signal. 
