@@ -5,6 +5,24 @@
 # sensor value. It passes the rounded value (0.25 degrees Celsius precision) to
 # the AC. That means all the trickery has to happen in the yaml file, which
 # this example will show.
+#
+# ## AC Fan setting recommendations
+#
+# Also note that when using an external sensor you might want change the AC's
+# fan mode. Normally, it keeps the internal fan active even when it is not
+# actively cooling/heating so the internal room temperature sensor gets an
+# accurate reading. That is not useful when that sensor is not in use. You can
+# change the behaviour through the infrared remote:
+#
+# 1. Press the menu button until you see Fn, FP, F1 or F2.
+# 2. Use the TIMER button to change it to F2
+#
+# For reference:
+# * Fn is automatic (default)
+# * FP is fireplace mode where the fan stays working at the current FAN SPEED
+#   setting
+# * F1 is the fan starts/stops at a regular interval
+# * F2 stops the internal fan
 defaults:
   external_temperature_sensor_id: external_temperature_sensor
 
