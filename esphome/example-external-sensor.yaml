@@ -6,8 +6,6 @@
 # the AC. That means all the trickery has to happen in the yaml file, which
 # this example will show.
 substitutions:
-  # Unique device name in HA (sensor names will be prefixed by this name)
-  device_name: "AC Example"
   external_temperature_sensor_id: bthome_temperature
 
 esphome:
@@ -48,7 +46,7 @@ MhiAcCtrl:
 climate:
   - platform: MhiAcCtrl
     id: mhi_climate
-    name: "${device_name}"
+    name: MHI AC
     visual:
       temperature_step:
         # Upgrade to 0.5 degrees Celsius, we're adding support for this by

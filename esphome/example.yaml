@@ -1,7 +1,3 @@
-substitutions:
-  # Unique device name in HA (sensor names will be prefixed by this name)
-  device_name: "AC Example"
-
 esphome:
   name: ac-example
 
@@ -34,7 +30,7 @@ MhiAcCtrl:
 
 climate:
   - platform: MhiAcCtrl
-    name: "${device_name}"
+    name: MHI AC
     # For AC units that support .5 degree steps of the target temperature.
     # Not sure? Try it and check whether the set_temperature sensor responds in 0.5 steps as well.
     #visual:
