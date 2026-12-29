@@ -257,8 +257,9 @@ bool SpiState::vanes_updown_changed() const {
 
 ACVanesUD SpiState::vanes_updown_get() const {
   // Swing or up/down position was set using remote
-  // meaning we can't know the position
-  if((this->mosi_frame_snapshot_[DB0] & 0x80) == 0 || (this->mosi_frame_snapshot_[DB1] & 0x80) == 0) {
+  // meaning we can't know the position. The DB1 set-bit is not checked:
+  // it stays clear when only swing was set.
+  if((this->mosi_frame_snapshot_[DB0] & 0x80) == 0) {
     return ACVanesUD::SeeIRRemote;
   }
 
