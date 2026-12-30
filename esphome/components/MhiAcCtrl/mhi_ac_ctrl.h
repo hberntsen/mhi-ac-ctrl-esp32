@@ -276,6 +276,8 @@ public:
         opdatas->compressor_total_run_hours_.enabled = this->compressor_total_run_hours_sensor_;
         opdatas->outdoor_expansion_valve_pulse_rate_.enabled = this->outdoor_expansion_valve_pulse_rate_sensor_;
         opdatas->energy_used_.enabled = this->energy_used_sensor_;
+        opdatas->last_error_number_.enabled = this->last_error_number_sensor_;
+        opdatas->last_error_freeze_frame_length_.enabled = this->last_error_freeze_frame_length_sensor_;
 #ifdef USE_BINARY_SENSOR
         opdatas->defrosting_.enabled = this->defrosting_binary_sensor_;
 #endif
@@ -421,6 +423,12 @@ public:
             this->target_temperature = 18;
         }
 
+        if (error_code_number_sensor_) {
+          if (mhi_ac::spi_state.error_code_number_changed() || std::isnan(error_code_number_sensor_->get_raw_state())) {
+            error_code_number_sensor_->publish_state(mhi_ac::spi_state.error_code_number_get());
+          }
+        }
+
         if(publish_self_state) {
             this->publish_state();
         }
@@ -499,6 +507,8 @@ protected:
       update_sensor(this->compressor_total_run_hours_sensor_, &opdatas->compressor_total_run_hours_);
       update_sensor(this->outdoor_expansion_valve_pulse_rate_sensor_, &opdatas->outdoor_expansion_valve_pulse_rate_);
       update_sensor(this->energy_used_sensor_, &opdatas->energy_used_);
+      update_sensor(this->last_error_number_sensor_, &opdatas->last_error_number_);
+      update_sensor(this->last_error_freeze_frame_length_sensor_, &opdatas->last_error_freeze_frame_length_);
 #ifdef USE_BINARY_SENSOR
       update_binary(this->defrosting_binary_sensor_, &opdatas->defrosting_);
 #endif
@@ -622,6 +632,9 @@ protected:
     SUB_SENSOR(compressor_total_run_hours)
     SUB_SENSOR(outdoor_expansion_valve_pulse_rate)
     SUB_SENSOR(energy_used)
+    SUB_SENSOR(last_error_number)
+    SUB_SENSOR(last_error_freeze_frame_length)
+    SUB_SENSOR(error_code_number)
 #ifdef USE_BINARY_SENSOR
     SUB_BINARY_SENSOR(defrosting)
 #endif
