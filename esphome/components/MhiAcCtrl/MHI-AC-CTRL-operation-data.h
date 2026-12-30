@@ -237,7 +237,6 @@ DEFINE_OPERATION_DATA_CLASS(LastErrorCode, 0xc0, 0x45, uint8_t, uint8_t,
         &this->compressor_discharge_pipe_super_heat_temperature_, // 18 times no match
         &this->outdoor_expansion_valve_pulse_rate_, // 39 times no match
         &this->energy_used_, // instant
-        &this->silent_operation_,
         &this->silent_operation_, 
         &this->last_error_number_
       };
