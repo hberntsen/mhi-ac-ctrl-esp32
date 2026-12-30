@@ -198,6 +198,20 @@ sensor:
     compressor_discharge_pipe_super_heat_temperature:
       name: Discharge pipe super heat temperature
 
+    # Active error code reported 
+    error_code_number:
+      name: Error code number
+      id: ${device_id}_error_code_number
+
+    # Last stored error code stored 
+    last_error_number:
+      name: Last error number
+      id: ${device_id}_last_error_number
+
+    # Freeze frame length associated with the last stored error
+    last_error_freeze_frame_length:
+      name: Last error freeze frame length
+
 binary_sensor:
   - platform: MhiAcCtrl
     mhi_ac_ctrl_id: ${mhi_device_id}
