@@ -277,7 +277,8 @@ namespace operation_data {
           ESP_LOGI("MHI-AC-CTRL-Operation-Data", "Timeout when requesting Operation Data %s",
                    this->current_requested_ ? this->current_requested_->name() : "unknown");
         }
-
+      }
+      
       if(this->request_next) {
         if(miso_frame[DB6] != 0x00 || miso_frame[DB9] != 0x00) {
           ESP_LOGD("MHI-AC-CTRL-Operation-Data", "DB6 or 9 is already set, skipping operation data request");
@@ -362,6 +363,8 @@ namespace operation_data {
   protected:
     /// The index of the current operation data we requested
     unsigned cycle_index = 0;
+    /// Pointer to the currently active operation data request
+    OperationData* current_requested_ = nullptr;
     /// Whether to go to the next operation data in the next on_miso
     bool request_next = true;
     /// How many on_miso cycles we are busy with a request
