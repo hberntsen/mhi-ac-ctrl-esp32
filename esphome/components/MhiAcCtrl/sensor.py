@@ -259,7 +259,7 @@ CONFIG_SCHEMA = cv.All(
                 unit_of_measurement=UNIT_KILOWATT_HOURS,
                 state_class=STATE_CLASS_TOTAL_INCREASING,
             ),
-                cv.Optional(CONF_LAST_ERROR_NUMBER): sensor.sensor_schema(
+            cv.Optional(CONF_LAST_ERROR_NUMBER): sensor.sensor_schema(
                 accuracy_decimals=0,
                 entity_category=ENTITY_CATEGORY_DIAGNOSTIC,
                 icon="mdi:shield-alert-outline",
