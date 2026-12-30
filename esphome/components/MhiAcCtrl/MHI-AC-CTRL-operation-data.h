@@ -193,6 +193,15 @@ namespace operation_data {
     mosi_frame[DB11] & 0x20,
     this->last_value)
 
+DEFINE_OPERATION_DATA_CLASS(LastErrorCode, 0xc0, 0x45, uint8_t, uint8_t,
+    mosi_frame[DB9] == 0x45 && (mosi_frame[DB6] & 0x80) != 0 && mosi_frame[DB10] == 0x11,
+    mosi_frame[DB11],
+    this->last_value)
+
+  DEFINE_OPERATION_DATA_CLASS(LastErrorFreezeFrameLength, 0xc0, 0x45, uint8_t, uint8_t,
+    mosi_frame[DB9] == 0x45 && (mosi_frame[DB6] & 0x80) != 0 && mosi_frame[DB10] == 0x12,
+    mosi_frame[DB11] + 4,
+    this->last_value)
 
   class State {
   public:
@@ -201,7 +210,7 @@ namespace operation_data {
       xSemaphoreGive(this->value_semaphore_handle_);
     }
 
-    std::array<OperationData*, 23> get_all() {
+    std::array<OperationData*, 24> get_all() {
       // Not all OperationData is equally fast to retrieve. Interleave slow and instant ones, might help?
       return {
         &this->current_, // instant
@@ -228,11 +237,13 @@ namespace operation_data {
         &this->compressor_discharge_pipe_super_heat_temperature_, // 18 times no match
         &this->outdoor_expansion_valve_pulse_rate_, // 39 times no match
         &this->energy_used_, // instant
-        &this->silent_operation_
+        &this->silent_operation_,
+        &this->silent_operation_, 
+        &this->last_error_number_
       };
     }
 
-    std::array<OperationData*, 20> get_all_unique() {
+    std::array<OperationData*, 22> get_all_unique() {
       return {
         &this->current_,
         &this->set_temperature_,
@@ -253,7 +264,9 @@ namespace operation_data {
         &this->compressor_discharge_pipe_super_heat_temperature_,
         &this->outdoor_expansion_valve_pulse_rate_,
         &this->energy_used_,
-        &this->silent_operation_
+        &this->silent_operation_,
+        &this->last_error_number_,
+        &this->last_error_freeze_frame_length_,
       };
     }
 
@@ -315,12 +328,11 @@ namespace operation_data {
       }
 
       if(!match_found) {
-        if(mosi_frame[DB9] == 0x45 && (mosi_frame[DB6] & 0x80) != 0 && mosi_frame[DB10] == 0x11) {
-          ESP_LOGW("MHI-AC-CTRL-Operation-Data", "Last error number: %u", mosi_frame[DB11]);
-        } else if(mosi_frame[DB9] == 0x45 && (mosi_frame[DB6] & 0x80) != 0 && mosi_frame[DB10] == 0x12) {
-          ESP_LOGW("MHI-AC-CTRL-Operation-Data", "Count of following error operation data: %u", mosi_frame[DB11] + 4);
+        if ((mosi_frame[DB6] & 0x08) != 0) { 
+          // ignore this data (triggered by requesting 'last_error_number')
+          // since currently not easily compatible with this implementation architecture
         } else if (mosi_frame[DB9] != 0xff) {
-          ESP_LOGW("MHI-AC-CTRL-Operation-Data", "Error: Unknown opdata: %02x %02x %02x", mosi_frame[DB9], mosi_frame[DB6], mosi_frame[DB10]);
+          ESP_LOGW("MHI-AC-CTRL-Operation-Data", "Error: Unknown opdata: DB6 %02x DB9 %02x DB10 %02x DB11 %02x", mosi_frame[DB6], mosi_frame[DB9], mosi_frame[DB10], mosi_frame[DB11]);
         } else {
           ESP_LOGD("MHI-AC-CTRL-Operation-Data", "Got: nothing");
         }
@@ -349,6 +361,8 @@ namespace operation_data {
     OutdoorExpansionValvePulseRate outdoor_expansion_valve_pulse_rate_;
     EnergyUsed energy_used_;
     SilentOperation silent_operation_;
+    LastErrorCode last_error_number_;
+    LastErrorFreezeFrameLength last_error_freeze_frame_length_;
 
     uint32_t timeouts = 0;
 
